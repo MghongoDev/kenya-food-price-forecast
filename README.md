@@ -94,4 +94,4 @@ Design decisions live in `docs/adr/`. Terminology in `GLOSSARY.md`. Phase checkp
 
 ## Licence
 
-Data: WFP Kenya prices per HDX terms; CHIRPS public domain.
+Data: [WFP Kenya prices](https://data.humdata.org/dataset/wfp-food-prices-for-kenya) per HDX terms; CHIRPS public domain.
