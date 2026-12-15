@@ -126,10 +126,12 @@ def fan_charts(
     out_dir: Path,
     markets: tuple[int, ...] = FAN_MARKETS,
     series: str | None = None,
+    name: str = "fan_charts.png",
 ) -> None:
     """One PNG per market over the test window: observed price, point
     forecast, and the conformal band per horizon. Pass series to plot one
-    series when the panel holds more than one."""
+    series when the panel holds more than one, and name to write a
+    per-series file instead of the shared fan_charts.png."""
     if series is not None:
         panel = panel[panel["series"] == series]
         covered = covered[covered["series"] == series]
@@ -158,7 +160,7 @@ def fan_charts(
         ax.set_ylabel("KES / kg")
     fig.suptitle("lgbm_rain conformal intervals, test window 2022-01..2026-05 (nominal 80%)")
     fig.tight_layout()
-    fig.savefig(out_dir / "fan_charts.png", dpi=110)
+    fig.savefig(out_dir / name, dpi=110)
     plt.close(fig)
 
 
@@ -180,19 +182,26 @@ if __name__ == "__main__":
 
     # the calibration window is the tuning validation block: recent origins,
     # fixed before any test-window inspection (exchangeability is an
-    # approximation here, and the report says so - ADR 0003)
-    hp = choose_hyperparams(panel, rain_features, use_rain=True)
-    print(f"hyperparams: {json.dumps(hp)}", flush=True)
-    fp = make_fit_predict(rain_features, use_rain=True, params_by_horizon=hp)
-
+    # approximation here, and the report says so - ADR 0003). Tuning and
+    # calibration are per series, so one series cannot move the other's
+    # halfwidth.
     cal_origins = make_origins(panel, CAL_START, CAL_END)
-    cal = rolling_backtest(panel, fp, cal_origins)
+    test_origins = make_origins(panel, TEST_START, TEST_END)
+    cal_parts = []
+    test_parts = []
+    for series, s_panel in panel.groupby("series", sort=False):
+        hp = choose_hyperparams(s_panel, rain_features, use_rain=True)
+        print(f"hyperparams [{series}]: {json.dumps(hp)}", flush=True)
+        fp = make_fit_predict(rain_features, use_rain=True, params_by_horizon=hp)
+        cal_parts.append(rolling_backtest(s_panel, fp, cal_origins))
+        test_parts.append(rolling_backtest(s_panel, fp, test_origins))
+    cal = pd.concat(cal_parts, ignore_index=True)
+    test = pd.concat(test_parts, ignore_index=True)
     print(f"calibration rows: {len(cal)} over {len(cal_origins)} origins", flush=True)
     halfwidths = fit_conformal(cal)
-    print("halfwidths by horizon:", {h: round(v, 4) for h, v in halfwidths.items()})
+    print("halfwidths by series and horizon:",
+          {k: round(v, 4) for k, v in halfwidths.items()}, flush=True)
 
-    test_origins = make_origins(panel, TEST_START, TEST_END)
-    test = rolling_backtest(panel, fp, test_origins)
     covered = apply_conformal(test, halfwidths)
     print(f"test rows: {len(covered)} over {len(test_origins)} origins", flush=True)
 
@@ -206,5 +215,9 @@ if __name__ == "__main__":
           " exchangeability is an approximation - coverage is measured,"
           " not assumed.")
 
-    fan_charts(panel, covered, processed)
-    print("\nfan chart: data/processed/fan_charts.png")
+    series_list = list(dict.fromkeys(panel["series"]))
+    for i, s in enumerate(series_list):
+        fname = "fan_charts.png" if i == 0 else f"fan_charts_{s}.png"
+        fan_charts(panel, covered, processed, series=s, name=fname)
+    print(f"\nfan chart: data/processed/fan_charts.png" +
+          ("" if len(series_list) == 1 else f" and {len(series_list) - 1} more"))

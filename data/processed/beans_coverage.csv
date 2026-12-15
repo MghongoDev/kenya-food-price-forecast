@@ -1,0 +1,5 @@
+series,market_id,market,first_obs,last_obs,n_observed,share,longest_gap_months
+beans_wholesale,5669,Wakulima (Nakuru),2016-02,2024-06,70,0.546875,15
+beans_wholesale,185,Eldoret town (Uasin Gishu),2016-01,2025-06,69,0.5390625,18
+beans_wholesale,5671,Kibuye (Kisumu),2016-01,2022-10,59,0.4609375,19
+beans_wholesale,4626,Kangemi (Nairobi),2017-09,2026-08,54,0.421875,8

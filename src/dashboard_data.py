@@ -58,13 +58,17 @@ if __name__ == "__main__":
     if rain_path.exists():
         rain_features = add_rain_features(pd.read_parquet(rain_path))
 
-    hp = choose_hyperparams(panel, rain_features, use_rain=True)
-    print(f"hyperparams: {json.dumps(hp)}", flush=True)
-    fp = make_fit_predict(rain_features, use_rain=True, params_by_horizon=hp)
-
-    cal = rolling_backtest(panel, fp, make_origins(panel, CAL_START, CAL_END))
+    cal_parts = []
+    test_parts = []
+    for series, s_panel in panel.groupby("series", sort=False):
+        hp = choose_hyperparams(s_panel, rain_features, use_rain=True)
+        print(f"hyperparams [{series}]: {json.dumps(hp)}", flush=True)
+        fp = make_fit_predict(rain_features, use_rain=True, params_by_horizon=hp)
+        cal_parts.append(rolling_backtest(s_panel, fp, make_origins(panel, CAL_START, CAL_END)))
+        test_parts.append(rolling_backtest(s_panel, fp, make_origins(panel, TEST_START, TEST_END)))
+    cal = pd.concat(cal_parts, ignore_index=True)
+    test = pd.concat(test_parts, ignore_index=True)
     halfwidths = fit_conformal(cal)
-    test = rolling_backtest(panel, fp, make_origins(panel, TEST_START, TEST_END))
     covered = apply_conformal(test, halfwidths)
     print(f"scored rows: {len(covered)}", flush=True)
 

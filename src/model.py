@@ -213,13 +213,16 @@ if __name__ == "__main__":
         if use_rain and rain_features is None:
             continue
         label = f"lgbm_{'rain' if use_rain else 'norain'}"
-        hp = choose_hyperparams(panel, rain_features, use_rain)
-        print(f"{label} hyperparams: {json.dumps(hp)}", flush=True)
-        fp = make_fit_predict(rain_features, use_rain, params_by_horizon=hp)
-        s = rolling_backtest(panel, fp, origins)
-        scored.append(s.assign(forecaster=label))
-        variants[label] = s
-        print(f"{label}: {len(s)} scored rows", flush=True)
+        parts = []
+        for series, s_panel in panel.groupby("series", sort=False):
+            hp = choose_hyperparams(s_panel, rain_features, use_rain)
+            print(f"{label} [{series}] hyperparams: {json.dumps(hp)}", flush=True)
+            fp = make_fit_predict(rain_features, use_rain, params_by_horizon=hp)
+            parts.append(rolling_backtest(s_panel, fp, origins))
+        scored_v = pd.concat(parts, ignore_index=True)
+        scored.append(scored_v.assign(forecaster=label))
+        variants[label] = scored_v
+        print(f"{label}: {len(scored_v)} scored rows", flush=True)
 
     score_all = pd.concat(scored, ignore_index=True)
     score_all.to_csv(processed / "backtest_model_scores.csv", index=False)
@@ -247,10 +250,14 @@ if __name__ == "__main__":
         s = variants[best_key].copy()
         s["abs_err"] = (s["price_true"] - s["price_pred"]).abs()
         s["observed_flag"] = s["price_true"].notna()
-        worst = s.nlargest(20, "abs_err")
+        worst = (s.sort_values("abs_err", ascending=False)
+                 .groupby("series", group_keys=False)
+                 .head(20))
         worst.to_csv(processed / "worst_forecasts.csv", index=False)
-        print(f"\n== worst 20 forecasts, {best_key} (write to worst_forecasts.csv)")
+        print(f"\n== worst 20 forecasts per series, {best_key} "
+              "(write to worst_forecasts.csv)")
+        print(worst.groupby("series").size().to_string())
         cols = ["market", "origin", "horizon", "target_month", "price_true", "price_pred", "abs_err"]
         print(worst[cols].to_string(index=False))
-        print("\nerror clustering: counts by market and horizon in the worst 20")
-        print(worst.groupby(["market", "horizon"]).size().to_string())
+        print("\nerror clustering: counts by series, market and horizon in the worst 20")
+        print(worst.groupby(["series", "market", "horizon"]).size().to_string())

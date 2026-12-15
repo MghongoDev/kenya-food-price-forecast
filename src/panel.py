@@ -12,6 +12,7 @@ spec; beans specs join the list in the post-MVP phase (issue #25).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -67,6 +68,27 @@ MAIZE_SPEC = SeriesSpec(
     series_name=SERIES_NAME,
     old_commodity=OLD_COMMODITY,
     new_commodity=NEW_COMMODITY,
+)
+
+# Beans target series (ADR 0010, correcting ADR 0006). The old leg is
+# Beans in KG; the successor is Beans (rosecoco) in 90 KG bags, divided
+# by 90. Beans (dry) is the bags-only old record and is not the target.
+BEANS_OLD_COMMODITY = "Beans"
+BEANS_NEW_COMMODITY = "Beans (rosecoco)"
+BEANS_SERIES_NAME = "beans_wholesale"
+BEANS_MARKET_MAP = {
+    184: (4626, "Kangemi (Nairobi)"),
+    186: (5671, "Kibuye (Kisumu)"),
+    1850: (5669, "Wakulima (Nakuru)"),
+    191: (5672, "Kongowea (Mombasa)"),
+    185: (185, "Eldoret town (Uasin Gishu)"),
+}
+
+BEANS_SPEC = SeriesSpec(
+    series_name=BEANS_SERIES_NAME,
+    old_commodity=BEANS_OLD_COMMODITY,
+    new_commodity=BEANS_NEW_COMMODITY,
+    market_map=dict(BEANS_MARKET_MAP),
 )
 
 
@@ -234,30 +256,64 @@ def coverage_table(
     return out.sort_values(["series", "share"], ascending=[True, False]).reset_index(drop=True)
 
 
-def _write_artifacts() -> dict:
-    """Run the Phase 1 pipeline end to end and write the artifacts.
+def _splice_plot(panel: pd.DataFrame, specs: list[SeriesSpec], path: Path) -> None:
+    """One line per market per series, old name solid and new name dashed.
 
-    Writes the interim normalized rows, the processed panel and coverage
-    table, and a splice-inspection plot covering 2019-2023 so the 2020/21
-    switch is visible in the middle, not at the edge.
-
-    The maize coverage.csv keeps its historical columns: the series
-    dimension appears when a panel carries more than one spec. The panel
-    itself always carries the series column.
+    The window is 2019-2023 so the 2020/21 switch sits in the middle. Gaps
+    and overlaps between the two naming eras stay visible as breaks in the
+    line rather than being interpolated.
     """
-    from pathlib import Path
-
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    window = panel[(panel["month"] >= "2019-01") & (panel["month"] <= "2023-12")]
+    fig, ax = plt.subplots(figsize=(11, 5))
+    palette = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+    color_i = 0
+    for spec in specs:
+        sp = window[window["series"] == spec.series_name]
+        for _, g in sp.groupby("market_id"):
+            g = g.sort_values("month")
+            is_new = g["source_name"].eq(spec.new_commodity)
+            color = palette[color_i % len(palette)]
+            color_i += 1
+            label = f"{spec.series_name}: {g['market'].iloc[0]}"
+            ax.plot(g.loc[~is_new, "month"], g.loc[~is_new, "price"],
+                    color=color, label=f"{label} (old name)")
+            ax.plot(g.loc[is_new, "month"], g.loc[is_new, "price"],
+                    color=color, linestyle="--", label=f"{label} (new name)")
+    ax.set_title("Splice inspection: wholesale beans and white maize KES/kg, 2019-2023")
+    ax.set_ylabel("KES per kg")
+    ax.legend(fontsize=6)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
+def _write_artifacts() -> dict:
+    """Run the Phase 1 pipeline end to end and write the artifacts.
+
+    Writes the interim normalized rows, the processed panel and coverage
+    tables, and a splice-inspection plot covering 2019-2023 so the 2020/21
+    switch is visible in the middle, not at the edge.
+
+    The panel carries every spec. The maize coverage.csv keeps its
+    historical columns and maize-only rows; the beans table is a separate
+    file. The panel itself always carries the series column.
+    """
+    from pathlib import Path
+
     raw = pd.read_csv(Path("data/raw/food_prices.csv"))
-    specs = [MAIZE_SPEC]
+    specs = [MAIZE_SPEC, BEANS_SPEC]
     panel = build_panel(raw, specs)
-    sel = select_series(clean_raw(raw), specs[0])
+    sel = pd.concat(
+        [select_series(clean_raw(raw), spec) for spec in specs],
+        ignore_index=True,
+    )
     cov = coverage_table(panel, start="2016-01")
-    if len(specs) == 1:
-        cov = cov.drop(columns=["series"])
+    maize_cov = cov[cov["series"] == SERIES_NAME].drop(columns=["series"])
+    beans_cov = cov[cov["series"] == BEANS_SERIES_NAME]
 
     interim = Path("data/interim")
     processed = Path("data/processed")
@@ -265,27 +321,10 @@ def _write_artifacts() -> dict:
     processed.mkdir(parents=True, exist_ok=True)
     sel.to_parquet(interim / "selected_rows.parquet", index=False)
     panel.to_parquet(processed / "panel.parquet", index=False)
-    cov.to_csv(processed / "coverage.csv", index=False)
+    maize_cov.to_csv(processed / "coverage.csv", index=False)
+    beans_cov.to_csv(processed / "beans_coverage.csv", index=False)
 
-    # splice inspection: one line per market, colored by naming era
-    window = panel[(panel["month"] >= "2019-01") & (panel["month"] <= "2023-12")]
-    fig, ax = plt.subplots(figsize=(11, 5))
-    palette = plt.rcParams["axes.prop_cycle"].by_key()["color"]
-    for i, (market_id, g) in enumerate(window.groupby("market_id")):
-        g = g.sort_values("month")
-        is_new_name = g["source_name"].eq(NEW_COMMODITY)
-        color = palette[i % len(palette)]
-        label = g["market"].iloc[0]
-        ax.plot(g.loc[~is_new_name, "month"], g.loc[~is_new_name, "price"],
-                color=color, label=f"{label} (old name)")
-        ax.plot(g.loc[is_new_name, "month"], g.loc[is_new_name, "price"],
-                color=color, linestyle="--", label=f"{label} (new name)")
-    ax.set_title("Splice inspection: wholesale white maize KES/kg, 2019-2023")
-    ax.set_ylabel("KES per kg")
-    ax.legend(fontsize=7)
-    fig.tight_layout()
-    fig.savefig(Path("notebooks/splice_inspection.png"))
-    plt.close(fig)
+    _splice_plot(panel, specs, Path("notebooks/splice_inspection.png"))
 
     splice_window = panel[(panel["month"] >= "2020-07") & (panel["month"] <= "2021-06")]
     return {
@@ -298,6 +337,8 @@ def _write_artifacts() -> dict:
         "interim": str(interim / "selected_rows.parquet"),
         "panel": str(processed / "panel.parquet"),
         "coverage": str(processed / "coverage.csv"),
+        "beans_coverage": str(processed / "beans_coverage.csv"),
+        "beans_markets": int(panel.loc[panel["series"] == BEANS_SERIES_NAME, "market_id"].nunique()),
         "splice_window_rows": int(len(splice_window)),
     }
 
@@ -311,6 +352,9 @@ if __name__ == "__main__":
 
     print("\n== coverage table (2016-01 onward)")
     print(pd.read_csv("data/processed/coverage.csv").to_string(index=False))
+
+    print("\n== beans coverage table (2016-01 onward)")
+    print(pd.read_csv("data/processed/beans_coverage.csv").to_string(index=False))
 
     print("\n== splice window 2020-07 .. 2021-06 (observed rows only)")
     spliced = build_panel(raw_csv)

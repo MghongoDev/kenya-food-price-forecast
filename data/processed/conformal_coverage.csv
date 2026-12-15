@@ -1,4 +1,19 @@
 period,series,market_id,market,horizon,n,coverage,width_kes,nominal
+all,beans_wholesale,185,Eldoret town (Uasin Gishu),1,12,0.8333333333333334,47.33317136937845,0.8
+all,beans_wholesale,185,Eldoret town (Uasin Gishu),2,9,0.7777777777777778,65.91327654009015,0.8
+all,beans_wholesale,185,Eldoret town (Uasin Gishu),3,8,0.75,83.74236340633604,0.8
+all,beans_wholesale,4626,Kangemi (Nairobi),1,13,0.8461538461538461,42.901441418653185,0.8
+all,beans_wholesale,4626,Kangemi (Nairobi),2,10,0.9,61.73419921522414,0.8
+all,beans_wholesale,4626,Kangemi (Nairobi),3,9,0.8888888888888888,82.41011653948733,0.8
+all,beans_wholesale,5669,Wakulima (Nakuru),1,14,0.7857142857142857,42.50884086651757,0.8
+all,beans_wholesale,5669,Wakulima (Nakuru),2,11,1.0,71.66199894196205,0.8
+all,beans_wholesale,5669,Wakulima (Nakuru),3,12,0.9166666666666666,101.33792435702453,0.8
+all,beans_wholesale,5671,Kibuye (Kisumu),1,7,1.0,45.64568779614443,0.8
+all,beans_wholesale,5671,Kibuye (Kisumu),2,6,1.0,67.20583026018718,0.8
+all,beans_wholesale,5671,Kibuye (Kisumu),3,5,1.0,85.6685077895585,0.8
+all,beans_wholesale,ALL,ALL,1,46,0.8478260869565217,44.355660469114994,0.8
+all,beans_wholesale,ALL,ALL,2,36,0.9166666666666666,66.72440141488218,0.8
+all,beans_wholesale,ALL,ALL,3,34,0.8823529411764706,89.88316433347534,0.8
 all,white_maize_wholesale,185,Eldoret town (Uasin Gishu),1,27,0.8148148148148148,19.3250190330984,0.8
 all,white_maize_wholesale,185,Eldoret town (Uasin Gishu),2,25,0.6,14.885939730924017,0.8
 all,white_maize_wholesale,185,Eldoret town (Uasin Gishu),3,22,0.5909090909090909,23.502557648365812,0.8
@@ -17,6 +32,21 @@ all,white_maize_wholesale,5672,Kongowea (Mombasa),3,4,0.75,29.300078283923078,0.
 all,white_maize_wholesale,ALL,ALL,1,117,0.8547008547008547,19.257387348879462,0.8
 all,white_maize_wholesale,ALL,ALL,2,109,0.5596330275229358,15.303989750107926,0.8
 all,white_maize_wholesale,ALL,ALL,3,103,0.6407766990291263,24.198284909403664,0.8
+drought,beans_wholesale,185,Eldoret town (Uasin Gishu),1,7,0.7142857142857143,36.190719544862304,0.8
+drought,beans_wholesale,185,Eldoret town (Uasin Gishu),2,6,0.6666666666666666,51.584866933994626,0.8
+drought,beans_wholesale,185,Eldoret town (Uasin Gishu),3,5,0.6,61.97238520534363,0.8
+drought,beans_wholesale,4626,Kangemi (Nairobi),1,6,0.8333333333333334,31.169810840600306,0.8
+drought,beans_wholesale,4626,Kangemi (Nairobi),2,5,0.8,45.595445133352314,0.8
+drought,beans_wholesale,4626,Kangemi (Nairobi),3,4,0.75,61.5582107922348,0.8
+drought,beans_wholesale,5669,Wakulima (Nakuru),1,6,0.8333333333333334,33.121608146451734,0.8
+drought,beans_wholesale,5669,Wakulima (Nakuru),2,4,1.0,49.32637335187148,0.8
+drought,beans_wholesale,5669,Wakulima (Nakuru),3,3,0.6666666666666666,61.90294743056742,0.8
+drought,beans_wholesale,5671,Kibuye (Kisumu),1,7,1.0,45.64568779614443,0.8
+drought,beans_wholesale,5671,Kibuye (Kisumu),2,6,1.0,67.20583026018718,0.8
+drought,beans_wholesale,5671,Kibuye (Kisumu),3,5,1.0,85.6685077895585,0.8
+drought,beans_wholesale,ALL,ALL,1,26,0.8461538461538461,36.869360204206124,0.8
+drought,beans_wholesale,ALL,ALL,2,21,0.8571428571428571,54.191757249492305,0.8
+drought,beans_wholesale,ALL,ALL,3,17,0.7647058823529411,68.83212649618542,0.8
 drought,white_maize_wholesale,185,Eldoret town (Uasin Gishu),1,11,0.6363636363636364,18.292153784920927,0.8
 drought,white_maize_wholesale,185,Eldoret town (Uasin Gishu),2,10,0.4,13.68777688792791,0.8
 drought,white_maize_wholesale,185,Eldoret town (Uasin Gishu),3,9,0.4444444444444444,21.133083848436364,0.8
@@ -33,6 +63,18 @@ drought,white_maize_wholesale,5672,Kongowea (Mombasa),1,1,1.0,22.38291051348505,
 drought,white_maize_wholesale,ALL,ALL,1,43,0.7674418604651163,18.164987971781056,0.8
 drought,white_maize_wholesale,ALL,ALL,2,38,0.3684210526315789,13.536138893911728,0.8
 drought,white_maize_wholesale,ALL,ALL,3,34,0.38235294117647056,20.97488720359587,0.8
+normal,beans_wholesale,185,Eldoret town (Uasin Gishu),1,5,1.0,62.93260392370104,0.8
+normal,beans_wholesale,185,Eldoret town (Uasin Gishu),2,3,1.0,94.57009575228118,0.8
+normal,beans_wholesale,185,Eldoret town (Uasin Gishu),3,3,1.0,120.02566040799006,0.8
+normal,beans_wholesale,4626,Kangemi (Nairobi),1,7,0.8571428571428571,52.957124771269946,0.8
+normal,beans_wholesale,4626,Kangemi (Nairobi),2,5,1.0,77.87295329709596,0.8
+normal,beans_wholesale,4626,Kangemi (Nairobi),3,5,1.0,99.09164113728937,0.8
+normal,beans_wholesale,5669,Wakulima (Nakuru),1,8,0.75,49.54926540656697,0.8
+normal,beans_wholesale,5669,Wakulima (Nakuru),2,7,1.0,84.42521356487097,0.8
+normal,beans_wholesale,5669,Wakulima (Nakuru),3,9,1.0,114.4829166658436,0.8
+normal,beans_wholesale,ALL,ALL,1,20,0.85,54.087850813496516,0.8
+normal,beans_wholesale,ALL,ALL,2,15,1.0,84.27010324642801,0.8
+normal,beans_wholesale,ALL,ALL,3,17,1.0,110.93420217076527,0.8
 normal,white_maize_wholesale,185,Eldoret town (Uasin Gishu),1,16,0.9375,20.035113891220412,0.8
 normal,white_maize_wholesale,185,Eldoret town (Uasin Gishu),2,15,0.7333333333333333,15.684714959588089,0.8
 normal,white_maize_wholesale,185,Eldoret town (Uasin Gishu),3,13,0.6923076923076923,25.1429625867785,0.8

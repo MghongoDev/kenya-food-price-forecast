@@ -74,13 +74,14 @@ def lead_time_distribution(outcomes: pd.DataFrame) -> pd.DataFrame:
     tp = outcomes[outcomes["outcome"] == "TP"]
     if tp.empty:
         return pd.DataFrame(columns=["series", "horizon", "n_tp", "share"])
+    totals = tp.groupby("series").size()
     rows = []
     for (series, h), g in tp.groupby(["series", "horizon"]):
         rows.append({
             "series": series,
             "horizon": int(h),
             "n_tp": int(len(g)),
-            "share": float(len(g) / len(tp)),
+            "share": float(len(g) / totals[series]),
         })
     return pd.DataFrame(rows)
 
@@ -193,16 +194,21 @@ if __name__ == "__main__":
     if rain_path.exists():
         rain_features = add_rain_features(pd.read_parquet(rain_path))
 
-    # reuse the Phase 4 pipeline: tune, calibrate, score the test window
+    # reuse the Phase 4 pipeline: tune, calibrate, score the test window.
+    # Per series, so beans cannot move the maize halfwidth or the alert rule.
     from src.conformal import CAL_START, CAL_END, TEST_START, TEST_END
 
-    hp = choose_hyperparams(panel, rain_features, use_rain=True)
-    print(f"hyperparams: {json.dumps(hp)}", flush=True)
-    fp = make_fit_predict(rain_features, use_rain=True, params_by_horizon=hp)
-
-    cal = rolling_backtest(panel, fp, make_origins(panel, CAL_START, CAL_END))
+    cal_parts = []
+    test_parts = []
+    for series, s_panel in panel.groupby("series", sort=False):
+        hp = choose_hyperparams(s_panel, rain_features, use_rain=True)
+        print(f"hyperparams [{series}]: {json.dumps(hp)}", flush=True)
+        fp = make_fit_predict(rain_features, use_rain=True, params_by_horizon=hp)
+        cal_parts.append(rolling_backtest(s_panel, fp, make_origins(panel, CAL_START, CAL_END)))
+        test_parts.append(rolling_backtest(s_panel, fp, make_origins(panel, TEST_START, TEST_END)))
+    cal = pd.concat(cal_parts, ignore_index=True)
+    test = pd.concat(test_parts, ignore_index=True)
     halfwidths = fit_conformal(cal)
-    test = rolling_backtest(panel, fp, make_origins(panel, TEST_START, TEST_END))
     covered = apply_conformal(test, halfwidths)
     print(f"scored rows: {len(covered)}", flush=True)
 

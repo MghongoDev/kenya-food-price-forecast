@@ -4,7 +4,14 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 
-from src.panel import MAIZE_SPEC, SeriesSpec, clean_raw
+from src.panel import (
+    BEANS_SERIES_NAME,
+    MAIZE_SPEC,
+    SeriesSpec,
+    build_panel,
+    clean_raw,
+)
+from src.panel import BEANS_SPEC as BEANS_TARGET_SPEC
 
 SINGLE_SPEC = replace(MAIZE_SPEC, both_eras=False)
 BEANS_SPEC = SeriesSpec(
@@ -259,3 +266,11 @@ def test_panel_keeps_only_markets_with_both_naming_eras():
     ])
     panel = build_panel(raw)
     assert set(panel["market_id"]) == {4626}
+
+
+def test_beans_spec_builds_four_spliceable_markets():
+    raw = pd.read_csv("data/raw/food_prices.csv")
+    panel = build_panel(raw, [MAIZE_SPEC, BEANS_TARGET_SPEC])
+    beans = panel[panel["series"] == BEANS_SERIES_NAME]
+    assert beans["market_id"].nunique() == 4
+    assert not panel.duplicated(["series", "market_id", "month"]).any()
