@@ -35,6 +35,30 @@ Alert evaluation at the spike threshold (15%):
 
 The model does not dominate momentum. It trades precision for recall. The cost-optimal threshold depends on the false-alarm-to-miss ratio: 0.35 at 1:1, 0.00 at 1:5 and 1:10.
 
+## Beans: a weaker, short-era result
+
+Beans run through the same pipeline on four spliceable markets: Eldoret,
+Kangemi, Kibuye and Wakulima. The new-variety era gives 16 to 31 observed
+months per market. Pooled over all periods and all four markets:
+
+| forecaster | h1 n / MAE | h2 n / MAE | h3 n / MAE |
+|---|---|---|---|
+| naive | 67 / 10.69 | 64 / 15.28 | 61 / 21.27 |
+| lgbm_rain | 46 / 11.92 | 36 / 13.63 | 34 / 22.36 |
+
+LightGBM beats the seasonal baselines but not the naive forecast. The naive
+MAE is 10.69 against 11.92 at h1, 15.28 against 13.63 at h2, and 21.27
+against 22.36 at h3. The model is a weaker, short-era result beside maize,
+not a second strong result.
+
+Pooled interval coverage is near nominal (0.85, 0.92, 0.88 at h1 to h3), but
+the drought h3 cell is 0.765 on 17 observations. At the 25% alert threshold
+the beans alert has 19 true positives, 45 false positives and 4 missed
+spikes: precision 0.297, recall 0.826. At the 15% threshold it has 21 true
+positives, 73 false positives and 2 missed spikes: precision 0.223, recall
+0.913. The counts are small enough that a few months move the precision
+materially.
+
 ## Quick start
 
 ```

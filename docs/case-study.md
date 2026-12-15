@@ -28,6 +28,36 @@ Whether the trade is worth making depends on the cost ratio. If a false alarm co
 
 We do not know the real costs. They would need to come from a response agency that has measured the cost of wasted effort against the cost of being caught unprepared. Until then, the cost analysis is a framework, not a recommendation.
 
+## Beans: a short era, four markets
+
+The same pipeline was run on wholesale beans. The target is the old per-kg
+Beans leg spliced to Beans (rosecoco) 90 KG divided by 90, after the market
+map. Only Eldoret, Kangemi, Kibuye and Wakulima splice; Mombasa drops out
+because the successor has no rows there. The switch crosses a variety
+change, so a level shift at the splice is expected, and the new era gives
+16 to 31 observed months per market.
+
+The result is weaker than maize. Over the new-variety test window, the naive
+forecast beats LightGBM at h1 (10.69 against 11.92 MAE) and at h3 (21.27
+against 22.36). The model is ahead only at h2, by a narrow margin (15.28
+against 13.63). LightGBM does beat the seasonal baselines, so the model is
+not useless; it is not better than the naive forecast on a series this short
+and irregular.
+
+Pooled interval coverage is near nominal at h1 and h2 (0.85 and 0.92) and
+close at h3 (0.88), but the drought h3 cell is 0.765 on 17 observations. At
+the 25% alert threshold the beans alert has 19 true positives, 45 false
+positives and 4 missed spikes: precision 0.297, recall 0.826. At 15% it is
+21 true positives, 73 false positives and 2 missed spikes: precision 0.223,
+recall 0.913. The alert catches most spikes but fires far too often to act
+on without a cost-based threshold.
+
+The honest conclusion is that beans supports the pipeline and a near-nominal
+pooled interval, but not a claim that the model beats naive. Report it as a
+weaker result beside maize, not a second strong result. If a production
+beans alert is needed, recalibrate on a longer new-variety history before
+choosing a threshold.
+
 ## What would change our mind
 
 A longer rainfall record could show the rainfall gain at short horizons was noise. A structural break — a new import policy, a currency move — could make the past a poor guide. A market with long observed gaps would starve the features and the calibration. And if a response agency supplied real costs, the cost-optimal threshold would stop being a framework and become a number.

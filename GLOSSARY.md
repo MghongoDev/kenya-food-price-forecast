@@ -28,6 +28,11 @@ The join of an old-name series with its new-name successor for the same market, 
 **Beans wholesale series**
 The beans target: the old per-kg leg `Beans` (Wholesale, KG) spliced to `Beans (rosecoco)` (Wholesale, 90 KG, divided by 90) per market. Four markets splice after the ADR 0007 map: Eldoret (185), Kangemi/Nairobi (4626), Kibuye/Kisumu (5671), and Wakulima/Nakuru (5669). Mombasa (191 to 5672) is excluded because the successor has no rows there. `Beans (dry)` is the bags-only old record, not the old leg.
 
+**Variety change**
+A change in the crop variety behind a price series. The beans switch from
+the old per-kg Beans to Beans (rosecoco) 90 KG crosses one, so a level shift
+at the splice is expected (ADR 0010).
+
 **Publication lag**
 The gap between the month a price was observed and the month it became available. The latest actual data currently reaches about one month back.
 
