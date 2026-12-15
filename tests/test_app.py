@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import pytest
 
-from app import make_fan_chart, _alert_summary, _commodity_markets
+from app import make_fan_chart, _alert_summary, _commodity_markets, _backtest_tables
 
 
 def _panel():
@@ -115,3 +115,27 @@ def test_alert_summary_separates_series():
     assert (summary["tp"], summary["fp"], summary["fn"], summary["tn"]) == (1, 0, 0, 1)
     assert summary["precision"] == 1.0
     assert summary["latest"]["origin"] == "2022-02"
+
+
+def test_backtest_tables_filters_to_the_selected_series():
+    metrics = pd.DataFrame([
+        {"period": "all", "market": "ALL", "series": "white_maize_wholesale",
+         "horizon": 1, "n": 30, "mae_kes": 6.0, "wape": 0.1, "mase": 0.3,
+         "forecaster": "naive"},
+        {"period": "all", "market": "ALL", "series": "beans_wholesale",
+         "horizon": 1, "n": 17, "mae_kes": 13.0, "wape": 0.09, "mase": 0.29,
+         "forecaster": "naive"},
+    ])
+    coverage = pd.DataFrame([
+        {"period": "all", "market": "ALL", "series": "white_maize_wholesale",
+         "horizon": 1, "n": 30, "coverage": 0.8, "width_kes": 40.0, "nominal": 0.8},
+        {"period": "all", "market": "ALL", "series": "beans_wholesale",
+         "horizon": 1, "n": 17, "coverage": 0.83, "width_kes": 47.0, "nominal": 0.8},
+    ])
+    m, c = _backtest_tables(metrics, coverage, "beans_wholesale")
+    assert set(m["series"]) == {"beans_wholesale"}
+    assert set(c["series"]) == {"beans_wholesale"}
+    assert len(m) == 1 and len(c) == 1
+    m2, c2 = _backtest_tables(metrics, coverage, "white_maize_wholesale")
+    assert set(m2["series"]) == {"white_maize_wholesale"}
+    assert set(c2["series"]) == {"white_maize_wholesale"}

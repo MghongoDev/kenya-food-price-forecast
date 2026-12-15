@@ -56,10 +56,6 @@ def _load(name: str) -> pd.DataFrame:
     return pd.read_csv(PROCESSED / name)
 
 
-def _pooled(df: pd.DataFrame) -> pd.DataFrame:
-    return df[(df["market"] == "ALL") & (df["period"] == "all")]
-
-
 def _commodity_markets(forecasts: pd.DataFrame, series: str) -> pd.DataFrame:
     """Markets carrying one commodity, for the dashboard selector."""
     return (
@@ -83,6 +79,20 @@ def _alert_summary(alerts: pd.DataFrame, market_id: int, series: str) -> dict:
     precision = tp / (tp + fp) if tp + fp else float("nan")
     return {"latest": latest, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
             "precision": precision}
+
+
+def _backtest_tables(
+    metrics: pd.DataFrame,
+    coverage: pd.DataFrame,
+    series: str,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Pooled metric and coverage rows for one commodity, all markets and
+    periods, for the backtest tab."""
+    m = metrics[(metrics["market"] == "ALL") & (metrics["period"] == "all")
+                & (metrics["series"] == series)]
+    c = coverage[(coverage["market"] == "ALL") & (coverage["period"] == "all")
+                 & (coverage["series"] == series)]
+    return m, c
 
 
 def main() -> None:
@@ -132,10 +142,15 @@ def main() -> None:
         st.subheader("Backtest results")
         metrics = _load("model_metrics.csv")
         coverage = _load("conformal_coverage.csv")
-        st.write("Pooled metrics (all periods)")
-        st.dataframe(_pooled(metrics)[["forecaster", "horizon", "n", "mae_kes", "wape", "mase"]])
-        st.write("Pooled coverage (nominal 80%)")
-        st.dataframe(_pooled(coverage)[["horizon", "n", "coverage", "width_kes"]])
+        selected_metrics, selected_coverage = _backtest_tables(metrics, coverage, commodity)
+        st.write(f"Metrics ({commodity}, all markets, all periods)")
+        st.dataframe(selected_metrics[["forecaster", "horizon", "n", "mae_kes", "wape", "mase"]])
+        st.write(f"Coverage ({commodity}, nominal 80%)")
+        st.dataframe(selected_coverage[["horizon", "n", "coverage", "width_kes"]])
+        if commodity != "white_maize_wholesale":
+            maize_metrics, _ = _backtest_tables(metrics, coverage, "white_maize_wholesale")
+            st.write("Comparison: maize")
+            st.dataframe(maize_metrics[["forecaster", "horizon", "n", "mae_kes", "wape", "mase"]])
 
     with st.expander("How to read this"):
         st.markdown(
