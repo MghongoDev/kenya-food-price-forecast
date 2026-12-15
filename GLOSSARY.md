@@ -23,7 +23,10 @@ True when the data source recorded an actual price for that series and month. Fa
 A price row published with a flag of aggregate rather than actual. Aggregate rows are excluded from scoring.
 
 **Splice**
-The join of an old-name series (through March 2020) with its new-name successor (from January 2021) for the same market, unit, and price type. After the join, it counts as one series.
+The join of an old-name series with its new-name successor for the same market, unit, and price type. For maize the switch is a rename; for beans it is a variety change, and the level shift at the switch is expected (ADR 0010). After the join, it counts as one series.
+
+**Beans wholesale series**
+The beans target: the old per-kg leg `Beans` (Wholesale, KG) spliced to `Beans (rosecoco)` (Wholesale, 90 KG, divided by 90) per market. Four markets splice after the ADR 0007 map: Eldoret (185), Kangemi/Nairobi (4626), Kibuye/Kisumu (5671), and Wakulima/Nakuru (5669). Mombasa (191 to 5672) is excluded because the successor has no rows there. `Beans (dry)` is the bags-only old record, not the old leg.
 
 **Publication lag**
 The gap between the month a price was observed and the month it became available. The latest actual data currently reaches about one month back.
