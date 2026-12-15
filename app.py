@@ -67,7 +67,7 @@ def _commodity_markets(forecasts: pd.DataFrame, series: str) -> pd.DataFrame:
 def main() -> None:
     st.set_page_config(page_title="Kenya Food Price Forecast", layout="wide")
     st.title("Kenya Food Price Forecast")
-    st.caption("Wholesale staple prices, 1-3 months ahead. Precomputed "
+    st.caption("Wholesale staple prices, 1–3 months ahead. Precomputed "
                "forecasts; nothing trains at load time.")
 
     forecasts = _load("dashboard_forecasts.csv")

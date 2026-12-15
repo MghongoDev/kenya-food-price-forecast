@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import pytest
 
-from app import make_fan_chart
+from app import make_fan_chart, _commodity_markets
 
 
 def _panel():
@@ -58,8 +58,6 @@ def test_fan_chart_handles_a_market_with_no_forecasts():
 
 
 def test_commodity_markets_filters_to_the_selected_series():
-    from app import _commodity_markets
-
     df = pd.DataFrame([
         {"series": "white_maize_wholesale", "market_id": 185, "market": "Eldoret"},
         {"series": "white_maize_wholesale", "market_id": 5672, "market": "Mombasa"},
