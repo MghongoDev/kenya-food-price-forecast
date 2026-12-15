@@ -60,12 +60,14 @@ def _reference_mae(
         if sub.empty:
             continue
         per_market.update(
-            {(period, market_id, horizon): v for (market_id, horizon), v
-             in sub.groupby(["market_id", "horizon"])["_err"].mean().items()}
+            {(period, series, market_id, horizon): v
+             for (series, market_id, horizon), v in
+             sub.groupby(["series", "market_id", "horizon"])["_err"].mean().items()}
         )
         pooled.update(
-            {(period, horizon): v for horizon, v
-             in sub.groupby("horizon")["_err"].mean().items()}
+            {(period, series, horizon): v
+             for (series, horizon), v in
+             sub.groupby(["series", "horizon"])["_err"].mean().items()}
         )
     return per_market, pooled
 
@@ -94,9 +96,9 @@ def metric_table(
         ):
             agg = _aggregate(g)
             mase = (
-                agg["mae_kes"] / ref_mae_market[(period, market_id, horizon)]
+                agg["mae_kes"] / ref_mae_market[(period, series, market_id, horizon)]
                 if ref_mae_market is not None
-                and (period, market_id, horizon) in ref_mae_market
+                and (period, series, market_id, horizon) in ref_mae_market
                 else np.nan
             )
             rows.append(
@@ -106,22 +108,22 @@ def metric_table(
                     **agg, "mase": mase,
                 }
             )
-        # pooled rows across markets
-        for horizon, g in subset.groupby("horizon"):
+        # pooled rows across markets, within a series
+        for (series, horizon), g in subset.groupby(["series", "horizon"]):
             agg = _aggregate(g)
             mase = (
-                agg["mae_kes"] / ref_mae_pooled[(period, horizon)]
-                if ref_mae_pooled is not None and (period, horizon) in ref_mae_pooled
+                agg["mae_kes"] / ref_mae_pooled[(period, series, horizon)]
+                if ref_mae_pooled is not None and (period, series, horizon) in ref_mae_pooled
                 else np.nan
             )
             rows.append(
                 {
                     "period": period, "market_id": np.nan, "market": "ALL",
-                    "series": "pooled", "horizon": int(horizon),
+                    "series": series, "horizon": int(horizon),
                     **agg, "mase": mase,
                 }
             )
     table = pd.DataFrame(rows, columns=METRIC_ROWS)
     return table.sort_values(
-        ["period", "market_id", "horizon"], kind="mergesort"
+        ["period", "series", "market_id", "horizon"], kind="mergesort"
     ).reset_index(drop=True)

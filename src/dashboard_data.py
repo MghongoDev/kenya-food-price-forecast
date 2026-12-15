@@ -12,12 +12,12 @@ from pathlib import Path
 import pandas as pd
 
 FORECAST_COLUMNS = [
-    "market_id", "market", "origin", "horizon", "target_month",
+    "series", "market_id", "market", "origin", "horizon", "target_month",
     "price_true", "price_pred", "lower", "upper",
 ]
 ALERT_COLUMNS = [
-    "market_id", "origin", "horizon", "price_origin", "spike",
-    "alert_fired", "outcome", "lead_time",
+    "series", "market_id", "origin", "horizon", "price_origin",
+    "spike", "alert_fired", "outcome", "lead_time",
 ]
 
 

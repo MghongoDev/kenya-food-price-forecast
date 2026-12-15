@@ -29,10 +29,11 @@ def spike_events(
     panel: pd.DataFrame,
     threshold: float = THRESHOLD,
 ) -> pd.DataFrame:
-    """One row per (market, origin, horizon) where both the origin and
-    the target month are observed. spike = price[t+h] >= (1+threshold) * price[t]."""
+    """One row per (series, market, origin, horizon) where both the origin
+    and the target month are observed. spike = price[t+h] >=
+    (1+threshold) * price[t]."""
     rows = []
-    for (mid, mkt), g in panel.groupby(["market_id", "market"]):
+    for (series, mid, mkt), g in panel.groupby(["series", "market_id", "market"]):
         obs = g[g["observed"]].set_index("month")["price"]
         for origin in obs.index:
             p0 = obs[origin]
@@ -42,6 +43,7 @@ def spike_events(
                     continue
                 p1 = obs[target]
                 rows.append({
+                    "series": series,
                     "market_id": int(mid),
                     "market": mkt,
                     "origin": origin,
@@ -52,19 +54,21 @@ def spike_events(
                     "spike": bool(p1 >= (1 + threshold) * p0),
                 })
     return pd.DataFrame(rows, columns=[
-        "market_id", "market", "origin", "horizon", "target_month",
+        "series", "market_id", "market", "origin", "horizon", "target_month",
         "price_origin", "price_target", "spike",
     ])
 
 
 def base_rate(events: pd.DataFrame) -> pd.DataFrame:
-    """Spike counts and share by horizon, per market and pooled (ALL)."""
+    """Spike counts and share by horizon, per series and market, plus a
+    pooled (ALL) row per series and horizon."""
     rows = []
     groups = [
-        (mkt, g) for (h, mkt), g in events.groupby(["horizon", "market"])
-    ] + [("ALL", g) for h, g in events.groupby("horizon")]
-    for mkt, g in groups:
+        (series, mkt, g) for (series, h, mkt), g in events.groupby(["series", "horizon", "market"])
+    ] + [(series, "ALL", g) for (series, h), g in events.groupby(["series", "horizon"])]
+    for series, mkt, g in groups:
         rows.append({
+            "series": series,
             "horizon": int(g["horizon"].iloc[0]),
             "market": mkt,
             "n": int(len(g)),
@@ -72,7 +76,7 @@ def base_rate(events: pd.DataFrame) -> pd.DataFrame:
             "base_rate": float(g["spike"].mean()),
         })
     return pd.DataFrame(rows).sort_values(
-        ["horizon", "market"], kind="mergesort"
+        ["horizon", "series", "market"], kind="mergesort"
     ).reset_index(drop=True)
 
 

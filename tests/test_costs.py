@@ -14,9 +14,9 @@ from src.alerts import expected_costs, pick_threshold
 # has 11 thresholds; the 1:1 optimum there is 0.35, not 0.30. These
 # values are chosen so the hand-computed costs are exact fractions.
 PR_CURVE = pd.DataFrame([
-    {"alert_threshold": 0.0, "n": 329, "tp": 77, "fp": 223, "fn": 3},
-    {"alert_threshold": 0.15, "n": 329, "tp": 60, "fp": 142, "fn": 20},
-    {"alert_threshold": 0.30, "n": 329, "tp": 19, "fp": 24, "fn": 61},
+    {"series": "s", "alert_threshold": 0.0, "n": 329, "tp": 77, "fp": 223, "fn": 3},
+    {"series": "s", "alert_threshold": 0.15, "n": 329, "tp": 60, "fp": 142, "fn": 20},
+    {"series": "s", "alert_threshold": 0.30, "n": 329, "tp": 19, "fp": 24, "fn": 61},
 ])
 
 

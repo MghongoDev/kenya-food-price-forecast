@@ -35,15 +35,15 @@ def conformal_halfwidth(cal_resid, alpha: float = ALPHA) -> float:
     return float(np.quantile(np.abs(cal_resid), min(q, 1.0)))
 
 
-def fit_conformal(scored: pd.DataFrame, alpha: float = ALPHA) -> dict[int, float]:
-    """Calibrate one halfwidth per horizon on scored calibration rows.
+def fit_conformal(scored: pd.DataFrame, alpha: float = ALPHA) -> dict[tuple[str, int], float]:
+    """Calibrate one halfwidth per series and horizon on scored rows.
     The log residual is log(price_true) - log(price_pred)."""
     cal = scored.assign(
         _resid=np.log(scored["price_true"]) - np.log(scored["price_pred"])
     )
     return {
-        int(h): conformal_halfwidth(g["_resid"].to_numpy(), alpha)
-        for h, g in cal.groupby("horizon")
+        (str(series), int(h)): conformal_halfwidth(g["_resid"].to_numpy(), alpha)
+        for (series, h), g in cal.groupby(["series", "horizon"])
     }
 
 
@@ -56,21 +56,32 @@ def _with_coverage_flags(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def apply_conformal(scored: pd.DataFrame, halfwidths: dict[int, float]) -> pd.DataFrame:
-    """Attach log-scale intervals: [pred * e^-hw, pred * e^+hw] per horizon."""
+def apply_conformal(scored: pd.DataFrame, halfwidths: dict) -> pd.DataFrame:
+    """Attach log-scale intervals: [pred * e^-hw, pred * e^+hw] per series
+    and horizon. A horizon-only mapping is accepted when the scored frame
+    carries one series; multiple series require (series, horizon) keys."""
     out = scored.copy()
-    hw = out["horizon"].map(halfwidths)
+    keyed = all(isinstance(k, tuple) for k in halfwidths)
+    if not keyed and out["series"].nunique() > 1:
+        raise ValueError("halfwidths need (series, horizon) keys for multiple series")
+    hw = np.asarray(
+        [
+            halfwidths[(s, int(h))] if keyed else halfwidths[int(h)]
+            for s, h in zip(out["series"], out["horizon"])
+        ],
+        dtype=float,
+    )
     out["lower"] = out["price_pred"] * np.exp(-hw)
     out["upper"] = out["price_pred"] * np.exp(hw)
     return _with_coverage_flags(out)
 
 
 def coverage_table(scored: pd.DataFrame) -> pd.DataFrame:
-    """Measured coverage and average width by period x market x horizon,
-    plus a pooled 'ALL' row per period x horizon - the same shape as
-    metric_table, so the two sit side by side in the write-up. The
-    guide's 'market group' is read as individual market plus the pooled
-    row: with five markets there is no coarser grouping defined."""
+    """Measured coverage and average width by period x series x market x
+    horizon, plus a pooled 'ALL' row per period x series x horizon - the
+    same shape as metric_table, so the two sit side by side in the
+    write-up. The guide's 'market group' is read as individual market plus
+    the pooled row: with five markets there is no coarser grouping defined."""
     df = scored.assign(_period=scored["target_month"].map(lambda m: period_of(m, DROUGHT_YEARS)))
     df = _with_coverage_flags(df)
     rows = []
@@ -78,22 +89,34 @@ def coverage_table(scored: pd.DataFrame) -> pd.DataFrame:
         sub = df if period == "all" else df[df["_period"] == period]
         if sub.empty:
             continue
-        for (market_id, market, horizon), g in (
-            list(sub.groupby(["market_id", "market", "horizon"]))
-            + [(("ALL", "ALL", int(h)), g) for h, g in sub.groupby("horizon")]
+        for (series, market_id, market, horizon), g in sub.groupby(
+            ["series", "market_id", "market", "horizon"]
         ):
             rows.append({
                 "period": period,
-                "market_id": market_id,
+                "series": series,
+                "market_id": int(market_id),
                 "market": market,
-                "horizon": horizon,
+                "horizon": int(horizon),
+                "n": int(len(g)),
+                "coverage": float(g["covered"].mean()),
+                "width_kes": float(g["width_kes"].mean()),
+                "nominal": 1 - ALPHA,
+            })
+        for (series, horizon), g in sub.groupby(["series", "horizon"]):
+            rows.append({
+                "period": period,
+                "series": series,
+                "market_id": "ALL",
+                "market": "ALL",
+                "horizon": int(horizon),
                 "n": int(len(g)),
                 "coverage": float(g["covered"].mean()),
                 "width_kes": float(g["width_kes"].mean()),
                 "nominal": 1 - ALPHA,
             })
     return pd.DataFrame(rows).sort_values(
-        ["period", "market_id", "horizon"], kind="mergesort"
+        ["period", "series", "market_id", "horizon"], kind="mergesort"
     ).reset_index(drop=True)
 
 
@@ -102,9 +125,14 @@ def fan_charts(
     covered: pd.DataFrame,
     out_dir: Path,
     markets: tuple[int, ...] = FAN_MARKETS,
+    series: str | None = None,
 ) -> None:
     """One PNG per market over the test window: observed price, point
-    forecast, and the conformal band per horizon."""
+    forecast, and the conformal band per horizon. Pass series to plot one
+    series when the panel holds more than one."""
+    if series is not None:
+        panel = panel[panel["series"] == series]
+        covered = covered[covered["series"] == series]
     import matplotlib
 
     matplotlib.use("Agg")

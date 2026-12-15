@@ -10,15 +10,19 @@ from src.alerts import naive_momentum_outcomes, naive_momentum_pr
 
 
 def _panel(rows):
-    return pd.DataFrame(rows, columns=[
+    df = pd.DataFrame(rows, columns=[
         "market_id", "market", "month", "price", "observed",
     ])
+    df["series"] = "s"
+    return df
 
 
 def _spikes(rows):
-    return pd.DataFrame(rows, columns=[
+    df = pd.DataFrame(rows, columns=[
         "market_id", "origin", "horizon", "price_origin", "spike",
     ])
+    df["series"] = "s"
+    return df
 
 
 # panel: 2021-11=100, 2021-12=110, 2022-01=100, 2022-02=120, 2022-03=140,

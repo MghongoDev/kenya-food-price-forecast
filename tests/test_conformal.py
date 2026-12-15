@@ -59,11 +59,11 @@ def test_fit_conformal_calibrates_per_horizon():
         _scored([1.0, -2.0, 3.0, -4.0, 5.0], horizon=3),
     ])
     hw = fit_conformal(cal, alpha=0.2)
-    assert set(hw.keys()) == {1, 3}
+    assert set(hw.keys()) == {("s", 1), ("s", 3)}
     # horizon 3 residuals are 10x horizon 1: q = ceil(6*0.8)/5 = 1.0,
     # so each halfwidth is the max |resid| of its own horizon
-    assert np.isclose(hw[1], 0.5)
-    assert np.isclose(hw[3], 5.0)
+    assert np.isclose(hw[("s", 1)], 0.5)
+    assert np.isclose(hw[("s", 3)], 5.0)
 
 
 def test_apply_conformal_builds_log_scale_intervals_and_flags_coverage():
@@ -82,7 +82,7 @@ def test_calibration_is_blind_to_test_window_residuals():
     halfwidth: fit sees calibration rows only."""
     cal = _scored([0.1, -0.1, 0.2, -0.2, 0.15], horizon=1, origin="2021-07")
     hw = fit_conformal(cal, alpha=0.2)
-    assert np.isclose(hw[1], 0.2)  # max |resid| at q = 1.0
+    assert np.isclose(hw[("s", 1)], 0.2)  # max |resid| at q = 1.0
     test = _scored([10.0, -10.0], horizon=1, origin="2022-01")
     out = apply_conformal(test, hw)
     assert out["covered"].tolist() == [False, False]

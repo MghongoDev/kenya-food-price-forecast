@@ -12,16 +12,20 @@ from src.alerts import classify_alerts, lead_time_distribution, pr_curve
 
 
 def _scored(rows):
-    return pd.DataFrame(rows, columns=[
+    df = pd.DataFrame(rows, columns=[
         "market_id", "origin", "horizon", "target_month",
         "price_true", "price_pred", "lower", "upper",
     ])
+    df["series"] = "s"
+    return df
 
 
 def _spikes(rows):
-    return pd.DataFrame(rows, columns=[
+    df = pd.DataFrame(rows, columns=[
         "market_id", "origin", "horizon", "price_origin", "spike",
     ])
+    df["series"] = "s"
+    return df
 
 
 # three (origin, horizon) pairs for market 1; price_origin = 100 throughout

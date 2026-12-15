@@ -29,11 +29,12 @@ def classify_alerts(
     alert_threshold: float,
 ) -> pd.DataFrame:
     """Merge scored forecasts (with intervals) with spike events on
-    (market_id, origin, horizon); classify each row TP/FP/FN/TN at the
-    given alert threshold. alert_fired = upper >= (1+threshold) * price_origin."""
+    (series, market_id, origin, horizon); classify each row TP/FP/FN/TN at
+    the given alert threshold. alert_fired = upper >= (1+threshold) *
+    price_origin."""
     m = scored.merge(
-        spikes[["market_id", "origin", "horizon", "price_origin", "spike"]],
-        on=["market_id", "origin", "horizon"],
+        spikes[["series", "market_id", "origin", "horizon", "price_origin", "spike"]],
+        on=["series", "market_id", "origin", "horizon"],
         how="inner",
     )
     m["alert_fired"] = m["upper"] >= (1 + alert_threshold) * m["price_origin"]
@@ -47,14 +48,17 @@ def classify_alerts(
 
 
 def pr_curve(outcomes: pd.DataFrame, thresholds: np.ndarray) -> pd.DataFrame:
-    """Precision and recall at each alert threshold."""
+    """Precision and recall per series at each alert threshold."""
     rows = []
-    for t in thresholds:
-        sub = outcomes[outcomes["alert_threshold"] == t]
+    wanted = {float(t) for t in thresholds}
+    for (series, t), sub in outcomes.groupby(["series", "alert_threshold"]):
+        if float(t) not in wanted:
+            continue
         tp = int((sub["outcome"] == "TP").sum())
         fp = int((sub["outcome"] == "FP").sum())
         fn = int((sub["outcome"] == "FN").sum())
         rows.append({
+            "series": series,
             "alert_threshold": float(t),
             "n": int(len(sub)),
             "tp": tp, "fp": fp, "fn": fn,
@@ -65,13 +69,15 @@ def pr_curve(outcomes: pd.DataFrame, thresholds: np.ndarray) -> pd.DataFrame:
 
 
 def lead_time_distribution(outcomes: pd.DataFrame) -> pd.DataFrame:
-    """Horizon distribution among true positives (months of warning)."""
+    """Horizon distribution among true positives, per series (months of
+    warning)."""
     tp = outcomes[outcomes["outcome"] == "TP"]
     if tp.empty:
-        return pd.DataFrame(columns=["horizon", "n_tp", "share"])
+        return pd.DataFrame(columns=["series", "horizon", "n_tp", "share"])
     rows = []
-    for h, g in tp.groupby("horizon"):
+    for (series, h), g in tp.groupby(["series", "horizon"]):
         rows.append({
+            "series": series,
             "horizon": int(h),
             "n_tp": int(len(g)),
             "share": float(len(g) / len(tp)),
@@ -88,15 +94,15 @@ def naive_momentum_outcomes(
     Fire when price[t-1] >= (1+momentum_threshold) * price[t-2]
     (last month's rise). Evaluated on the same spike targets as the
     model alert."""
-    obs = panel[panel["observed"]].set_index(["market_id", "month"])["price"]
+    obs = panel[panel["observed"]].set_index(["series", "market_id", "month"])["price"]
     out = outcomes.copy()
     last_month_prices = []
     prior_month_prices = []
     for _, row in out.iterrows():
         last_month = months_ahead(row["origin"], -1)
         prior_month = months_ahead(row["origin"], -2)
-        last_month_prices.append(obs.get((row["market_id"], last_month), None))
-        prior_month_prices.append(obs.get((row["market_id"], prior_month), None))
+        last_month_prices.append(obs.get((row["series"], row["market_id"], last_month), None))
+        prior_month_prices.append(obs.get((row["series"], row["market_id"], prior_month), None))
     out["price_last_month"] = last_month_prices
     out["price_prior_month"] = prior_month_prices
     # 1e-9 tolerance: 1.1 * 100 = 110.00000000000001 in floating point
@@ -130,6 +136,7 @@ def expected_costs(pr_curve: pd.DataFrame, ratios: tuple[float, ...] = COST_RATI
         for _, r in pr_curve.iterrows():
             cost = (r["fp"] * 1 + r["fn"] * ratio) / r["n"]
             rows.append({
+                "series": r["series"],
                 "cost_ratio": ratio,
                 "alert_threshold": r["alert_threshold"],
                 "expected_cost": cost,
@@ -138,9 +145,12 @@ def expected_costs(pr_curve: pd.DataFrame, ratios: tuple[float, ...] = COST_RATI
     return pd.DataFrame(rows)
 
 
-def pick_threshold(costs: pd.DataFrame, ratio: float) -> float:
-    """The alert threshold that minimises expected cost at the given ratio."""
+def pick_threshold(costs: pd.DataFrame, ratio: float, series: str | None = None) -> float:
+    """The alert threshold that minimises expected cost at the given ratio,
+    within one series when it is named."""
     sub = costs[costs["cost_ratio"] == ratio]
+    if series is not None:
+        sub = sub[sub["series"] == series]
     if sub.empty:
         return float("nan")
     return float(sub.loc[sub["expected_cost"].idxmin(), "alert_threshold"])
@@ -220,7 +230,7 @@ if __name__ == "__main__":
         sub = outcomes[outcomes["alert_threshold"] == round(float(t), 2)]
         for _, row in lead_time_distribution(sub).iterrows():
             lt_rows.append({"alert_threshold": round(float(t), 2), **row.to_dict()})
-    lt = pd.DataFrame(lt_rows, columns=["alert_threshold", "horizon", "n_tp", "share"])
+    lt = pd.DataFrame(lt_rows, columns=["alert_threshold", "series", "horizon", "n_tp", "share"])
     lt.to_csv(processed / "alert_lead_time.csv", index=False)
     at_spike = lt[lt["alert_threshold"] == round(SPIKE_THRESHOLD, 2)]
     print("\n== lead-time distribution at the spike threshold")
