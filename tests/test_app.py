@@ -55,3 +55,17 @@ def test_fan_chart_handles_a_market_with_no_forecasts():
     ax = fig.axes[0]
     assert len(ax.lines) == 1  # observed only
     plt.close(fig)
+
+
+def test_commodity_markets_filters_to_the_selected_series():
+    from app import _commodity_markets
+
+    df = pd.DataFrame([
+        {"series": "white_maize_wholesale", "market_id": 185, "market": "Eldoret"},
+        {"series": "white_maize_wholesale", "market_id": 5672, "market": "Mombasa"},
+        {"series": "beans_wholesale", "market_id": 185, "market": "Eldoret"},
+        {"series": "beans_wholesale", "market_id": 4626, "market": "Kangemi"},
+    ])
+    out = _commodity_markets(df, "beans_wholesale")
+    assert set(out["market_id"]) == {185, 4626}
+    assert "Mombasa" not in set(out["market"])

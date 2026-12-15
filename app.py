@@ -55,11 +55,20 @@ def _pooled(df: pd.DataFrame) -> pd.DataFrame:
     return df[(df["market"] == "ALL") & (df["period"] == "all")]
 
 
+def _commodity_markets(forecasts: pd.DataFrame, series: str) -> pd.DataFrame:
+    """Markets carrying one commodity, for the dashboard selector."""
+    return (
+        forecasts.loc[forecasts["series"] == series, ["market_id", "market"]]
+        .drop_duplicates()
+        .sort_values("market")
+    )
+
+
 def main() -> None:
     st.set_page_config(page_title="Kenya Food Price Forecast", layout="wide")
     st.title("Kenya Food Price Forecast")
-    st.caption("Wholesale white maize, 1–3 months ahead. Precomputed forecasts; "
-               "nothing trains at load time.")
+    st.caption("Wholesale staple prices, 1-3 months ahead. Precomputed "
+               "forecasts; nothing trains at load time.")
 
     forecasts = _load("dashboard_forecasts.csv")
     panel = pd.read_parquet(PROCESSED / "panel.parquet")
@@ -67,7 +76,7 @@ def main() -> None:
     # selectors
     commodities = sorted(panel["series"].unique())
     commodity = st.selectbox("Commodity", commodities)
-    markets = forecasts[["market_id", "market"]].drop_duplicates().sort_values("market")
+    markets = _commodity_markets(forecasts, commodity)
     selected = st.selectbox("Market", markets["market"])
     market_id = markets[markets["market"] == selected]["market_id"].iloc[0]
 
