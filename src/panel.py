@@ -2,9 +2,16 @@
 
 Public seam for tests: clean_raw, select_series, build_panel, coverage_table.
 Design follows ADR 0006 (target series, splice rule) and ADR 0007
-(unit normalization 90 KG -> KG, old-to-new market-id map).
+(unit normalization 90 KG -> KG, old-to-new market-id map). The spec-driven
+key is issue #26; the beans target series is ADR 0010 (issue #25).
+
+The builder is spec-driven: a SeriesSpec carries one series' commodity
+legs, unit divisors, market-id map, and panel name. Maize is the first
+spec; beans specs join the list in the post-MVP phase (issue #25).
 """
 from __future__ import annotations
+
+from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
@@ -35,29 +42,46 @@ SERIES_NAME = "white_maize_wholesale"
 PANEL_COLUMNS = [
     "series", "market_id", "market", "month", "price", "observed", "source_name",
 ]
+COVERAGE_COLUMNS = [
+    "series", "market_id", "market", "first_obs", "last_obs",
+    "n_observed", "share", "longest_gap_months",
+]
 
 SUPPORTED_UNITS = {"KG": 1.0, "90 KG": BAG_KG}   # unit -> kg divisor
 
 
-def select_series(
-    clean: pd.DataFrame,
-    old_commodity: str = OLD_COMMODITY,
-    new_commodity: str = NEW_COMMODITY,
-    price_type: str = PRICE_TYPE,
-    market_map: dict | None = None,
-) -> pd.DataFrame:
-    """Keep only the two target legs, normalize units to KES per kg, and
-    remap old market ids to their successor markets. Rows carry unit_in so the
+@dataclass(frozen=True)
+class SeriesSpec:
+    """One target series: both legs, unit divisors, market map, panel name."""
+
+    series_name: str
+    old_commodity: str
+    new_commodity: str
+    price_type: str = PRICE_TYPE
+    unit_divisors: dict = field(default_factory=lambda: dict(SUPPORTED_UNITS))
+    market_map: dict = field(default_factory=lambda: dict(MARKET_MAP))
+    both_eras: bool = True
+
+
+MAIZE_SPEC = SeriesSpec(
+    series_name=SERIES_NAME,
+    old_commodity=OLD_COMMODITY,
+    new_commodity=NEW_COMMODITY,
+)
+
+
+def select_series(clean: pd.DataFrame, spec: SeriesSpec = MAIZE_SPEC) -> pd.DataFrame:
+    """Keep one spec's two legs, normalize units to KES per kg, and remap
+    old market ids to their successor markets. Rows carry unit_in so the
     splice inspection can still tell which naming era a month came from."""
-    market_map = MARKET_MAP if market_map is None else market_map
     df = clean.loc[
-        clean["commodity"].isin([old_commodity, new_commodity])
-        & (clean["pricetype"] == price_type)
+        clean["commodity"].isin([spec.old_commodity, spec.new_commodity])
+        & (clean["pricetype"] == spec.price_type)
     ].copy()
-    divisors = df["unit"].map(SUPPORTED_UNITS)
+    divisors = df["unit"].map(spec.unit_divisors)
     df = df.assign(unit_in=df["unit"], price=df["price"] / divisors)
     df = df[df["price"].notna()]
-    remapped = df["market_id"].map(market_map)
+    remapped = df["market_id"].map(spec.market_map)
     new_ids = remapped.str[0]
     new_names = remapped.str[1]
     df["market_id"] = new_ids.fillna(df["market_id"])
@@ -81,40 +105,16 @@ def clean_raw(raw: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def build_panel(
-    raw: pd.DataFrame,
-    market_map: dict | None = None,
-    old_commodity: str = OLD_COMMODITY,
-    new_commodity: str = NEW_COMMODITY,
-    price_type: str = PRICE_TYPE,
-    series_name: str = SERIES_NAME,
-    both_eras: bool = True,
-) -> pd.DataFrame:
-    """Build the target panel from raw rows: monthly, spliced, complete grid.
-
-    Rules (ADR 0006/0007):
-    - one series per market; the successor commodity name wins any overlapping
-      market-month, so the naming switch turns into one continuous series;
-    - within a month, the latest market-day observation wins;
-    - every market gets the full global monthly range, with observed False and
-      a missing price where no actual row exists. Scored months stay missing;
-    - with both_eras (default), only markets carrying both naming eras are
-      kept: a half-era fragment is not a spliceable series. Set it False to
-      build a single-leg panel, which is what the unit-level seam tests do.
-    """
-    sel = select_series(
-        clean_raw(raw),
-        old_commodity=old_commodity,
-        new_commodity=new_commodity,
-        price_type=price_type,
-        market_map=market_map,
-    )
+def _build_panel_for_spec(raw: pd.DataFrame, spec: SeriesSpec) -> pd.DataFrame:
+    """Build one series' monthly spliced grid. Empty when the spec has no
+    rows or, with both_eras, no market carries both naming eras."""
+    sel = select_series(clean_raw(raw), spec)
     empty = pd.DataFrame(columns=PANEL_COLUMNS)
     if sel.empty:
         return empty
 
     sel = sel.assign(month=pd.PeriodIndex(sel["date"], freq="M"))
-    rank = sel["commodity"].map({new_commodity: 0, old_commodity: 1})
+    rank = sel["commodity"].map({spec.new_commodity: 0, spec.old_commodity: 1})
     sel = sel.assign(_rank=rank)
 
     # canonical market names: successor name wins if a market carries both eras
@@ -135,9 +135,9 @@ def build_panel(
     )
     # keep only markets that hold both naming eras (ADR 0006): one market
     # means one spliceable series, not a half-era fragment
-    if both_eras:
-        old_have = set(combined.loc[combined["commodity"] == old_commodity, "market_id"])
-        new_have = set(combined.loc[combined["commodity"] == new_commodity, "market_id"])
+    if spec.both_eras:
+        old_have = set(combined.loc[combined["commodity"] == spec.old_commodity, "market_id"])
+        new_have = set(combined.loc[combined["commodity"] == spec.new_commodity, "market_id"])
         combined = combined[combined["market_id"].isin(old_have & new_have)]
         if combined.empty:
             return empty
@@ -149,9 +149,43 @@ def build_panel(
 
     panel["market"] = panel["market_id"].map(names)
     panel["observed"] = panel["price"].notna()
-    panel["series"] = series_name
+    panel["series"] = spec.series_name
     panel["source_name"] = panel["commodity"]
     panel["month"] = panel["month"].astype(str)
+    return panel[PANEL_COLUMNS]
+
+
+def build_panel(
+    raw: pd.DataFrame,
+    specs: list[SeriesSpec] | None = None,
+) -> pd.DataFrame:
+    """Build one spliced panel per spec and stack them.
+
+    The grid key is (series, market_id, month): one row is one market-month
+    of one series. A single spec, maize by default, reproduces the Phase 1
+    panel exactly; several specs are stacked, never merged on market.
+
+    Rules (ADR 0006/0007), per spec:
+    - one series per market; the successor commodity name wins any overlapping
+      market-month, so the naming switch turns into one continuous series;
+    - within a month, the latest market-day observation wins;
+    - every market gets the full global monthly range, with observed False and
+      a missing price where no actual row exists. Scored months stay missing;
+    - with both_eras (default), only markets carrying both naming eras are
+      kept: a half-era fragment is not a spliceable series. Set it False to
+      build a single-leg panel, which is what the unit-level seam tests do.
+    """
+    specs = [MAIZE_SPEC] if specs is None else list(specs)
+    empty = pd.DataFrame(columns=PANEL_COLUMNS)
+    frames = [_build_panel_for_spec(raw, spec) for spec in specs]
+    frames = [frame for frame in frames if len(frame)]
+    if not frames:
+        return empty
+
+    panel = pd.concat(frames, ignore_index=True)
+    key = ["series", "market_id", "month"]
+    if panel.duplicated(key).any():
+        raise ValueError("duplicate panel key (series, market_id, month)")
     return panel[PANEL_COLUMNS]
 
 
@@ -160,7 +194,7 @@ def coverage_table(
     start: str | None = None,
     end: str | None = None,
 ) -> pd.DataFrame:
-    """Data coverage per market over a closed month window.
+    """Data coverage per series and market over a closed month window.
 
     Longest gap counts unobserved months strictly between the first and last
     observed month inside the window. Months before the market's first or
@@ -177,7 +211,7 @@ def coverage_table(
     window_ord = {}
     for m in window:
         window_ord[m] = int(m[:4]) * 12 + int(m[5:])
-    for market_id, g in grid.groupby("market_id"):
+    for (series, market_id), g in grid.groupby(["series", "market_id"], sort=False):
         obs = g.loc[g["observed"], "month"]
         if obs.empty:
             continue
@@ -185,6 +219,7 @@ def coverage_table(
         obs_ords = sorted(window_ord[m] for m in obs)
         gaps = np.diff(obs_ords) - 1 if len(obs_ords) > 1 else np.array([])
         rows.append({
+            "series": series,
             "market_id": int(market_id),
             "market": g["market"].iloc[0],
             "first_obs": first,
@@ -193,7 +228,10 @@ def coverage_table(
             "share": len(obs) / len(window),
             "longest_gap_months": int(gaps.max()) if len(gaps) else 0,
         })
-    return pd.DataFrame(rows).sort_values("share", ascending=False).reset_index(drop=True)
+    out = pd.DataFrame(rows, columns=COVERAGE_COLUMNS)
+    if out.empty:
+        return out
+    return out.sort_values(["series", "share"], ascending=[True, False]).reset_index(drop=True)
 
 
 def _write_artifacts() -> dict:
@@ -202,6 +240,10 @@ def _write_artifacts() -> dict:
     Writes the interim normalized rows, the processed panel and coverage
     table, and a splice-inspection plot covering 2019-2023 so the 2020/21
     switch is visible in the middle, not at the edge.
+
+    The maize coverage.csv keeps its historical columns: the series
+    dimension appears when a panel carries more than one spec. The panel
+    itself always carries the series column.
     """
     from pathlib import Path
 
@@ -210,9 +252,12 @@ def _write_artifacts() -> dict:
     import matplotlib.pyplot as plt
 
     raw = pd.read_csv(Path("data/raw/food_prices.csv"))
-    panel = build_panel(raw)
-    sel = select_series(clean_raw(raw))
+    specs = [MAIZE_SPEC]
+    panel = build_panel(raw, specs)
+    sel = select_series(clean_raw(raw), specs[0])
     cov = coverage_table(panel, start="2016-01")
+    if len(specs) == 1:
+        cov = cov.drop(columns=["series"])
 
     interim = Path("data/interim")
     processed = Path("data/processed")

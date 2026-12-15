@@ -1,8 +1,18 @@
 """Phase 1 tests for the panel seam: raw cleaner, series selection, spliced panel."""
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 
-from src.panel import clean_raw
+from src.panel import MAIZE_SPEC, SeriesSpec, clean_raw
+
+SINGLE_SPEC = replace(MAIZE_SPEC, both_eras=False)
+BEANS_SPEC = SeriesSpec(
+    series_name="beans_test",
+    old_commodity="Beans",
+    new_commodity="Beans (rosecoco)",
+    both_eras=False,
+)
 
 
 def _raw(**over):
@@ -105,7 +115,7 @@ def test_panel_reindexes_complete_grid_and_flags_observed():
         _raw(date="2021-01-20", market_id=4626, market="Kangemi (Nairobi)", price=11.0),
         _raw(date="2021-03-15", market_id=4626, market="Kangemi (Nairobi)", price=12.0),
     ])
-    panel = build_panel(raw, both_eras=False)
+    panel = build_panel(raw, [SINGLE_SPEC])
     assert list(panel["month"]) == ["2021-01", "2021-02", "2021-03"]
     feb = panel[panel["month"] == "2021-02"].iloc[0]
     assert not feb["observed"] and np.isnan(feb["price"])
@@ -142,9 +152,59 @@ def test_panel_has_no_duplicate_keys():
         _raw(date="2021-02-15", market_id=4626, market="Nairobi"),
         _raw(date="2021-02-18", market_id=4626, market="Nairobi", price=9.0),
     ])
-    panel = build_panel(raw, both_eras=False)
-    keys = panel[["market_id", "month"]]
+    panel = build_panel(raw, [SINGLE_SPEC])
+    keys = panel[["series", "market_id", "month"]]
     assert not keys.duplicated().any()
+
+
+# --- slice 6: spec list and the two-spec key --------------------------------
+
+def test_default_spec_is_the_single_maize_spec():
+    raw = pd.DataFrame([
+        _raw(date="2021-01-15", market_id=4626, market="Nairobi", price=10.0),
+        _raw(date="2021-02-15", market_id=4626, market="Kangemi (Nairobi)",
+             commodity="Maize (white, dry)", unit="90 KG", price=900.0),
+    ])
+    panel = build_panel(raw)
+    assert panel["series"].nunique() == 1
+    assert panel["month"].tolist() == ["2021-01", "2021-02"]
+    assert panel.equals(build_panel(raw, [MAIZE_SPEC]))
+
+
+def test_two_spec_panel_keys_on_series_market_and_month():
+    raw = pd.DataFrame([
+        # maize single-leg market 4626
+        _raw(date="2021-01-15", market_id=4626, market="Nairobi", price=10.0),
+        # beans single-leg market 777, old then new leg
+        _raw(date="2021-01-15", market_id=777, market="Beans Town",
+             commodity="Beans", unit="90 KG", price=900.0),
+        _raw(date="2021-02-15", market_id=777, market="Beans Town",
+             commodity="Beans (rosecoco)", unit="90 KG", price=990.0),
+    ])
+    panel = build_panel(raw, [SINGLE_SPEC, BEANS_SPEC])
+    assert set(panel["series"]) == {MAIZE_SPEC.series_name, "beans_test"}
+    assert not panel.duplicated(["series", "market_id", "month"]).any()
+    beans = panel[panel["series"] == "beans_test"]
+    assert set(beans["market_id"]) == {777}
+    assert beans.loc[beans["month"] == "2021-02", "price"].iloc[0] == 990.0 / BAG_KG
+    assert beans.loc[beans["month"] == "2021-01", "source_name"].iloc[0] == "Beans"
+
+
+def test_coverage_table_reports_per_series():
+    raw = pd.DataFrame([
+        _raw(date="2021-01-15", market_id=4626, market="Nairobi"),
+        _raw(date="2021-03-15", market_id=4626, market="Nairobi"),
+        _raw(date="2021-01-15", market_id=777, market="Beans Town",
+             commodity="Beans", unit="90 KG", price=900.0),
+        _raw(date="2021-02-15", market_id=777, market="Beans Town",
+             commodity="Beans (rosecoco)", unit="90 KG", price=990.0),
+    ])
+    panel = build_panel(raw, [SINGLE_SPEC, BEANS_SPEC])
+    cov = coverage_table(panel)
+    assert set(cov["series"]) == {MAIZE_SPEC.series_name, "beans_test"}
+    assert not cov.duplicated(["series", "market_id"]).any()
+    maize_rows = cov[cov["series"] == MAIZE_SPEC.series_name]
+    assert len(maize_rows) == 1 and maize_rows.iloc[0]["n_observed"] == 2
 
 
 # --- slice 4: coverage_table --------------------------------------------------
@@ -158,7 +218,7 @@ def test_coverage_table_counts_share_and_longest_interior_gap():
         _raw(date="2021-03-15", market_id=4626, market="Nairobi"),
         _raw(date="2021-04-18", market_id=4626, market="Nairobi"),
     ])
-    panel = build_panel(raw, both_eras=False)
+    panel = build_panel(raw, [SINGLE_SPEC])
     cov = coverage_table(panel, start="2021-01", end="2021-06")
     row = cov.iloc[0]
     assert row["n_observed"] == 3 and np.isclose(row["share"], 0.75)
@@ -175,7 +235,7 @@ def test_coverage_table_respects_window_edges():
         _raw(date="2021-02-15", market_id=4626, market="Nairobi"),
         _raw(date="2021-03-15", market_id=4626, market="Nairobi"),
     ])
-    panel = build_panel(raw, both_eras=False)
+    panel = build_panel(raw, [SINGLE_SPEC])
     cov = coverage_table(panel, start="2021-01", end="2021-03")
     row = cov.iloc[0]
     assert row["n_observed"] == 2 and np.isclose(row["share"], 2 / 3)
