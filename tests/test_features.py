@@ -100,3 +100,20 @@ def test_feature_table_joins_rain_columns_when_given():
     row = feat.loc[(1, "2023-02")]
     assert row["rain_3m"] == 30.0 and row["rain_anom"] == -8.0
     assert np.isnan(feat.loc[(2, "2023-02")].get("rain_3m", np.nan))
+
+
+def test_feature_table_keeps_series_apart_in_one_market():
+    """Lags and rolls must not read across series in the same market."""
+    rows = []
+    for series, base in (("maize", 10.0), ("beans", 100.0)):
+        for m, p in (("2022-01", base), ("2022-02", base + 1), ("2022-03", base + 2)):
+            rows.append({"series": series, "market_id": 1, "market": "M1",
+                         "month": m, "price": p, "observed": True})
+    feat = feature_table(pd.DataFrame(rows)).set_index(["series", "market_id", "month"])
+
+    assert feat.loc[("maize", 1, "2022-02"), "lag_1"] == 10.0
+    assert feat.loc[("beans", 1, "2022-02"), "lag_1"] == 100.0
+    assert feat.loc[("maize", 1, "2022-03"), "lag_1"] == 11.0
+    assert feat.loc[("beans", 1, "2022-03"), "lag_1"] == 101.0
+    assert feat.loc[("maize", 1, "2022-03"), "roll_mean_3"] == 11.0
+    assert feat.loc[("beans", 1, "2022-03"), "roll_mean_3"] == 101.0

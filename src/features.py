@@ -32,34 +32,41 @@ def feature_table(
     rain_features: pd.DataFrame | None = None,
     lags: tuple[int, ...] = LAGS,
 ) -> pd.DataFrame:
-    """Origin-honest feature rows, one row per (market, month) of the panel.
+    """Origin-honest feature rows, one row per (series, market, month) of the panel.
 
     Lags are calendar shifts on the monthly grid, so a hole in the history
     leaves the shifted feature missing and the missing_lag flags record it
     (missing_lag_1 = price a month ago unobserved, missing_lag_2 = two months
     ago). Rolling statistics use whole calendar windows only. rel_price is
-    the market's price over the cross-market average of the same month.
+    the series' price over the cross-market average of the same month within
+    the same series.
     """
-    df = panel.sort_values(["market_id", "month"], kind="mergesort")
+    df = panel.sort_values(["series", "market_id", "month"], kind="mergesort")
     out = df[["series", "market_id", "market", "month", "price", "observed"]].copy()
-    g = df.groupby("market_id", sort=False)["price"]
+    g = df.groupby(["series", "market_id"], sort=False)["price"]
     for k in lags:
         out[f"lag_{k}"] = g.shift(k)
     out["missing_lag_1"] = out["lag_1"].isna().astype(int)
     out["missing_lag_2"] = out["lag_2"].isna().astype(int)
     roll3 = g.rolling(3, min_periods=3)
     roll6 = g.rolling(6, min_periods=6)
-    out["roll_mean_3"] = roll3.mean().reset_index(level=0, drop=True)
-    out["roll_vol_3"] = roll3.std().reset_index(level=0, drop=True)
-    out["roll_mean_6"] = roll6.mean().reset_index(level=0, drop=True)
-    out["roll_vol_6"] = roll6.std().reset_index(level=0, drop=True)
+    out["roll_mean_3"] = roll3.mean().reset_index(level=[0, 1], drop=True)
+    out["roll_vol_3"] = roll3.std().reset_index(level=[0, 1], drop=True)
+    out["roll_mean_6"] = roll6.mean().reset_index(level=[0, 1], drop=True)
+    out["roll_vol_6"] = roll6.std().reset_index(level=[0, 1], drop=True)
     out["month_of_year"] = out["month"].str[5:].astype(int)
-    cross_mean = df.groupby("month")["price"].transform("mean")
+    cross_mean = df.groupby(["series", "month"])["price"].transform("mean")
     out["rel_price"] = df["price"] / cross_mean
 
     if rain_features is not None:
-        rain_cols = ["market_id", "month", *RAIN_FEATURE_COLUMNS]
-        out = out.merge(rain_features[rain_cols], on=["market_id", "month"], how="left")
+        rain = rain_features
+        if "series" not in rain.columns:
+            # rain is a market covariate, so it repeats once per series
+            # traded in that market; the merge itself keys on series
+            series_map = panel[["series", "market_id"]].drop_duplicates()
+            rain = rain.merge(series_map, on="market_id", how="inner")
+        rain_cols = ["series", "market_id", "month", *RAIN_FEATURE_COLUMNS]
+        out = out.merge(rain[rain_cols], on=["series", "market_id", "month"], how="left")
     else:
         for c in RAIN_FEATURE_COLUMNS:
             out[c] = np.nan

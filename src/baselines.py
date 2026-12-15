@@ -19,11 +19,12 @@ import pandas as pd
 from src.backtest import month_value, months_ahead
 
 def _consecutive_log_changes(obs: pd.DataFrame) -> pd.DataFrame:
-    """Log changes between consecutive observed months, per market, from the
-    training frame only. A transition counts when the price is observed in
-    the month and in the month before it (no gap filling)."""
+    """Log changes between consecutive observed months, per series and
+    market, from the training frame only. A transition counts when the
+    price is observed in the month and in the month before it (no gap
+    filling)."""
     out = []
-    for market_id, g in obs.groupby("market_id"):
+    for (series, market_id), g in obs.groupby(["series", "market_id"]):
         g = g.sort_values("month", kind="mergesort")
         months = g["month"].to_numpy()
         prices = g["price"].to_numpy()
@@ -31,38 +32,41 @@ def _consecutive_log_changes(obs: pd.DataFrame) -> pd.DataFrame:
             if month_value(months[i]) - month_value(months[i - 1]) == 1:
                 out.append(
                     {
+                        "series": series,
                         "market_id": market_id,
                         "calendar_month": int(str(months[i])[5:]),
                         "log_change": math.log(float(prices[i]) / float(prices[i - 1])),
                     }
                 )
-    return pd.DataFrame(out, columns=["market_id", "calendar_month", "log_change"])
-
+    return pd.DataFrame(
+        out, columns=["series", "market_id", "calendar_month", "log_change"]
+    )
 
 
 def _last_observed(train: pd.DataFrame) -> pd.Series:
-    """Last observed price at or before the origin, per market, from the
-    training frame only."""
+    """Last observed price at or before the origin, per series and market,
+    from the training frame only."""
     obs = train.loc[train["observed"]].sort_values("month", kind="mergesort")
-    return obs.groupby("market_id")["price"].last()
+    return obs.groupby(["series", "market_id"])["price"].last()
 
 
 def naive(train: pd.DataFrame, origin: str, horizons: tuple[int, ...]) -> pd.DataFrame:
-    """Forecast = last observed price."""
+    """Forecast = last observed price, per series and market."""
     last = _last_observed(train)
     rows = [
         {
+            "series": series,
             "market_id": market_id,
             "horizon": h,
             "target_month": months_ahead(origin, h),
             "price_pred": price,
         }
-        for (market_id, price) in last.items()
+        for (series, market_id), price in last.items()
         for h in horizons
     ]
     return pd.DataFrame(
         rows,
-        columns=["market_id", "horizon", "target_month", "price_pred"],
+        columns=["series", "market_id", "horizon", "target_month", "price_pred"],
     )
 
 
@@ -74,14 +78,14 @@ def seasonal_naive(
 ) -> pd.DataFrame:
     """Forecast = the price of the same calendar month one, two or three
     years back, nearest first. Abstains when no same-month price exists
-    inside the lookback."""
-    obs = train.loc[train["observed"], ["market_id", "month", "price"]]
+    inside the lookback. Groups by series and market."""
+    obs = train.loc[train["observed"], ["series", "market_id", "month", "price"]]
     prices = {
-        market_id: dict(zip(g["month"], g["price"]))
-        for market_id, g in obs.groupby("market_id")
+        key: dict(zip(g["month"], g["price"]))
+        for key, g in obs.groupby(["series", "market_id"])
     }
     rows = []
-    for market_id, month_prices in prices.items():
+    for (series, market_id), month_prices in prices.items():
         for h in horizons:
             target = months_ahead(origin, h)
             pred = None
@@ -94,6 +98,7 @@ def seasonal_naive(
             if pred is not None:
                 rows.append(
                     {
+                        "series": series,
                         "market_id": market_id,
                         "horizon": h,
                         "target_month": target,
@@ -102,7 +107,7 @@ def seasonal_naive(
                 )
     return pd.DataFrame(
         rows,
-        columns=["market_id", "horizon", "target_month", "price_pred"],
+        columns=["series", "market_id", "horizon", "target_month", "price_pred"],
     )
 
 
@@ -115,18 +120,23 @@ def seasonal_mean_log_change(
     """Forecast = the origin month's price grown by the historical mean log
     change into the target calendar month, estimated on consecutive observed
     transitions in the training frame only (glossary: seasonal mean change).
-    Abstains under min_transitions observations for that calendar month."""
-    obs = train.loc[train["observed"], ["market_id", "month", "price"]]
+    Abstains under min_transitions observations for that calendar month.
+    Groups by series, market, and calendar month."""
+    obs = train.loc[train["observed"], ["series", "market_id", "month", "price"]]
     changes = _consecutive_log_changes(obs)
     if changes.empty:
-        return pd.DataFrame(columns=["market_id", "horizon", "target_month", "price_pred"])
+        return pd.DataFrame(
+            columns=["series", "market_id", "horizon", "target_month", "price_pred"]
+        )
     last = _last_observed(train)
-    stats = changes.groupby(["market_id", "calendar_month"])["log_change"].agg(["mean", "size"])
+    stats = changes.groupby(["series", "market_id", "calendar_month"])["log_change"].agg(
+        ["mean", "size"]
+    )
     rows = []
-    for (market_id, cal), agg in stats.iterrows():
+    for (series, market_id, cal), agg in stats.iterrows():
         if int(agg["size"]) < min_transitions:
             continue
-        base = last.get(market_id)
+        base = last.get((series, market_id))
         if base is None or pd.isna(base):
             continue
         for h in horizons:
@@ -135,6 +145,7 @@ def seasonal_mean_log_change(
                 continue
             rows.append(
                 {
+                    "series": series,
                     "market_id": market_id,
                     "horizon": h,
                     "target_month": target,
@@ -143,5 +154,5 @@ def seasonal_mean_log_change(
             )
     return pd.DataFrame(
         rows,
-        columns=["market_id", "horizon", "target_month", "price_pred"],
+        columns=["series", "market_id", "horizon", "target_month", "price_pred"],
     )

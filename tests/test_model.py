@@ -70,6 +70,34 @@ def test_direct_model_abstains_when_the_origin_price_is_unobserved():
     assert 2 in preds["market_id"].values
 
 
+def test_model_trains_per_series_and_keeps_levels_apart():
+    """One market, two series at different levels. A shared model would mix
+    them; the per-series fit must recover each series' own growth."""
+    rows = []
+    months = [f"{y}-{m:02d}" for y in range(2013, 2024) for m in range(1, 13)]
+    for series, base in (("maize", 100.0), ("beans", 10.0)):
+        p = base
+        for m in months:
+            rows.append({"series": series, "market_id": 1, "market": "A",
+                         "month": m, "price": round(p, 4), "observed": True})
+            p *= 1.1
+    panel = pd.DataFrame(rows)
+
+    fp = make_fit_predict(use_rain=False, params=DEFAULT_PARAMS)
+    preds = fp(panel[panel["month"] <= "2023-05"], "2023-05", horizons=[1])
+    assert len(preds) == 2
+    assert set(preds["series"]) == {"maize", "beans"}
+    for series in ("maize", "beans"):
+        origin_price = panel.loc[
+            (panel["series"] == series) & (panel["month"] == "2023-05"), "price"
+        ].iloc[0]
+        predicted = preds.loc[preds["series"] == series, "price_pred"].iloc[0]
+        assert np.isclose(predicted, origin_price * 1.1, rtol=0.02)
+    maize_pred = preds.loc[preds["series"] == "maize", "price_pred"].iloc[0]
+    beans_pred = preds.loc[preds["series"] == "beans", "price_pred"].iloc[0]
+    assert maize_pred > beans_pred
+
+
 # --- slice E: light tuning on a time-ordered validation block -------------------
 from src.model import choose_hyperparams
 

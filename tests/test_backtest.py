@@ -51,7 +51,8 @@ def test_harness_passes_only_data_at_or_before_the_origin():
         seen_maxes.append(train["month"].max())
         assert (train["month"] <= origin).all()          # nothing after the origin
         return pd.DataFrame([
-            {"market_id": 1, "horizon": h, "target_month": months_ahead(origin, h), "price_pred": 99.0}
+            {"series": "white_maize_wholesale", "market_id": 1, "horizon": h,
+             "target_month": months_ahead(origin, h), "price_pred": 99.0}
             for h in horizons
         ])
 
@@ -76,8 +77,9 @@ def test_harness_scores_observed_targets_only():
         rows = []
         for m_id, g in train[train["observed"]].groupby("market_id"):
             for h in horizons:
-                rows.append({"market_id": m_id, "horizon": h,
-                             "target_month": months_ahead(origin, h), "price_pred": float(g["price"].iloc[-1])})
+                rows.append({"series": "white_maize_wholesale", "market_id": m_id, "horizon": h,
+                             "target_month": months_ahead(origin, h),
+                             "price_pred": float(g["price"].iloc[-1])})
         return pd.DataFrame(rows)
 
     score = rolling_backtest(panel, fit_predict, origins=["2022-01"], horizons=[1, 2])
@@ -86,6 +88,33 @@ def test_harness_scores_observed_targets_only():
     row = score.iloc[0]
     assert row["horizon"] == 2 and row["target_month"] == "2022-03"
     assert row["price_true"] == 12.0 and row["price_pred"] == 10.0
+
+
+def test_backtest_does_not_match_across_series_in_one_market():
+    from src.backtest import rolling_backtest, months_ahead
+
+    panel = pd.concat([
+        _panel_rows([(1, "A", "2022-01", 10.0), (1, "A", "2022-02", 11.0)], series="maize"),
+        _panel_rows([(1, "A", "2022-01", 100.0), (1, "A", "2022-02", 101.0)], series="beans"),
+    ], ignore_index=True)
+
+    def fit_predict(train, origin, horizons):
+        rows = []
+        for (series, m_id), g in train[train["observed"]].groupby(["series", "market_id"]):
+            for h in horizons:
+                rows.append({
+                    "series": series, "market_id": m_id, "horizon": h,
+                    "target_month": months_ahead(origin, h),
+                    "price_pred": float(g["price"].iloc[-1]),
+                })
+        return pd.DataFrame(rows)
+
+    score = rolling_backtest(panel, fit_predict, origins=["2022-01"], horizons=[1])
+    # one scored row per series, each carrying its own price level
+    assert len(score) == 2
+    assert set(score["series"]) == {"maize", "beans"}
+    assert (score["price_true"] - score["price_pred"] == 1.0).all()
+    assert set(score["price_pred"]) == {10.0, 100.0}
 
 
 # --- slice 2: naive baseline ---------------------------------------------------
@@ -115,6 +144,41 @@ def test_naive_abstains_for_markets_without_observed_history():
     preds = naive(train, "2022-02", horizons=[1])
     assert (preds["market_id"] == 3).sum() == 0 if len(preds) else True
     assert len(preds) == 0
+
+
+def test_naive_keeps_series_apart_in_one_market():
+    panel = pd.concat([
+        _panel_rows([(1, "A", "2022-01", 10.0), (1, "A", "2022-02", 11.0)], series="maize"),
+        _panel_rows([(1, "A", "2022-01", 100.0), (1, "A", "2022-02", 101.0)], series="beans"),
+    ], ignore_index=True)
+    train = panel[panel["month"] <= "2022-02"]
+    preds = naive(train, "2022-02", horizons=[1])
+    assert len(preds) == 2
+    assert preds.set_index("series")["price_pred"].to_dict() == {
+        "maize": 11.0, "beans": 101.0,
+    }
+
+
+def test_seasonal_forecasters_keep_series_apart_in_one_market():
+    from src.baselines import seasonal_mean_log_change, seasonal_naive
+
+    rows = []
+    months = [f"{y}-{mo:02d}" for y in range(2019, 2023) for mo in range(1, 13)]
+    for series, base in (("maize", 10.0), ("beans", 100.0)):
+        for i, m in enumerate([m for m in months if m <= "2022-03"]):
+            rows.append({"series": series, "market_id": 1, "market": "A",
+                         "month": m, "price": base + i * 0.5, "observed": True})
+    panel = pd.DataFrame(rows)
+
+    sn = seasonal_naive(panel, "2022-03", horizons=[1, 2])
+    assert len(sn) == 4 and set(sn["series"]) == {"maize", "beans"}
+    assert sn[sn["series"] == "maize"]["price_pred"].max() < 50
+    assert sn[sn["series"] == "beans"]["price_pred"].min() > 50
+
+    sm = seasonal_mean_log_change(panel, "2022-03", horizons=[1, 2], min_transitions=1)
+    assert len(sm) == 4 and set(sm["series"]) == {"maize", "beans"}
+    assert sm[sm["series"] == "maize"]["price_pred"].max() < 50
+    assert sm[sm["series"] == "beans"]["price_pred"].min() > 50
 
 
 # --- slice 3: seasonal naive ---------------------------------------------------

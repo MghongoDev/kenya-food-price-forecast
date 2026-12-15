@@ -6,6 +6,12 @@ never compounds and the leakage story is one sentence long - the feature
 table is origin-honest, and the training pairs are assembled from the
 harness's train frame (rows at or before the origin) only.
 
+One model per horizon per series. Series is not a categorical feature:
+the maize and beans price levels differ and the beans history is short,
+so a shared model would let maize dominate the split. With one series in
+the panel the loop runs once, which is the single-series model and leaves
+the maize artifacts unchanged.
+
 The public seam stays the harness contract: make_fit_predict(...) returns
 a fit_predict(train, origin, horizons) callable.
 """
@@ -47,16 +53,16 @@ def _assemble_training(
 ) -> tuple[pd.DataFrame, pd.Series]:
     """Training pairs for one horizon: origin month s with observed price,
     target month s+h with observed price, y = log(p[s+h]/p[s])."""
-    tgt = feat.loc[feat["observed"], ["market_id", "month", "price"]].rename(
+    tgt = feat.loc[feat["observed"], ["series", "market_id", "month", "price"]].rename(
         columns={"month": "target_month", "price": "p_target"}
     )
     tgt["origin_month"] = tgt["target_month"].map(lambda m: months_ahead(m, -horizon))
-    org = feat.loc[feat["observed"], ["market_id", "month", *columns]].rename(
+    org = feat.loc[feat["observed"], ["series", "market_id", "month", *columns]].rename(
         columns={"month": "origin_month"}
     )
     org["p_origin"] = org["price"]   # the level itself also travels as a feature
     data = tgt.merge(
-        org, on=["market_id", "origin_month"], how="inner"
+        org, on=["series", "market_id", "origin_month"], how="inner"
     )
     data = data[data["origin_month"] >= first_origin]
     ok = (
@@ -91,36 +97,38 @@ def make_fit_predict(
             rain = rain_features[rain_features["month"] <= origin]
         feat = feature_table(train, rain_features=rain)
         rows = []
-        for h in horizons:
-            X, y = _assemble_training(feat, h, columns, first_origin)
-            if len(X) < min_train_rows:
-                continue
-            h_settings = dict(settings)
-            if params_by_horizon:
-                h_settings.update(params_by_horizon.get(h, {}))
-            model = lgb.LGBMRegressor(**h_settings)
-            model.fit(X, y)
-            at_origin = feat[(feat["month"] == origin) & feat["observed"]]
-            if at_origin.empty:
-                continue
-            deltas = model.predict(at_origin[columns])
-            tgt_month = months_ahead(origin, h)
-            for market_id, price, d in zip(
-                at_origin["market_id"], at_origin["price"], deltas
-            ):
-                if not np.isfinite(d):
+        for series, sfeat in feat.groupby("series", sort=False):
+            for h in horizons:
+                X, y = _assemble_training(sfeat, h, columns, first_origin)
+                if len(X) < min_train_rows:
                     continue
-                rows.append(
-                    {
-                        "market_id": int(market_id),
-                        "horizon": h,
-                        "target_month": tgt_month,
-                        "price_pred": float(price) * math.exp(float(d)),
-                    }
-                )
+                h_settings = dict(settings)
+                if params_by_horizon:
+                    h_settings.update(params_by_horizon.get(h, {}))
+                model = lgb.LGBMRegressor(**h_settings)
+                model.fit(X, y)
+                at_origin = sfeat[(sfeat["month"] == origin) & sfeat["observed"]]
+                if at_origin.empty:
+                    continue
+                deltas = model.predict(at_origin[columns])
+                tgt_month = months_ahead(origin, h)
+                for market_id, price, d in zip(
+                    at_origin["market_id"], at_origin["price"], deltas
+                ):
+                    if not np.isfinite(d):
+                        continue
+                    rows.append(
+                        {
+                            "series": series,
+                            "market_id": int(market_id),
+                            "horizon": h,
+                            "target_month": tgt_month,
+                            "price_pred": float(price) * math.exp(float(d)),
+                        }
+                    )
         return pd.DataFrame(
             rows,
-            columns=["market_id", "horizon", "target_month", "price_pred"],
+            columns=["series", "market_id", "horizon", "target_month", "price_pred"],
         )
 
     return fit_predict

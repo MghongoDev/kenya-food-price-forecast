@@ -58,10 +58,10 @@ def rolling_backtest(
     """Run a rolling-origin backtest at the evaluation seam.
 
     fit_predict(train, origin, horizons) receives only rows with month <=
-    origin and returns a frame with market_id, horizon, target_month and
-    price_pred; missing price_pred rows are read as an abstention and are
-    not scored. The output carries one row per scored (origin, horizon,
-    market) target, observed months only.
+    origin and returns a frame with series, market_id, horizon, target_month
+    and price_pred; missing price_pred rows are read as an abstention and
+    are not scored. The output carries one row per scored (origin, horizon,
+    series, market) target, observed months only.
     """
     truth = panel[_TRUTH_COLUMNS]
     rows = []
@@ -72,8 +72,8 @@ def rolling_backtest(
             continue
         merged = preds.merge(
             truth,
-            left_on=["market_id", "target_month"],
-            right_on=["market_id", "month"],
+            left_on=["series", "market_id", "target_month"],
+            right_on=["series", "market_id", "month"],
             how="left",
         )
         scored = merged[merged["observed"] == True]  # noqa: E712 - observed is a flag column
@@ -84,7 +84,7 @@ def rolling_backtest(
         return pd.DataFrame(columns=SCORE_COLUMNS)
     out = pd.concat(rows, ignore_index=True)
     return out[SCORE_COLUMNS].sort_values(
-        ["origin", "horizon", "market_id"], kind="mergesort"
+        ["origin", "horizon", "series", "market_id"], kind="mergesort"
     ).reset_index(drop=True)
 
 
