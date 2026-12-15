@@ -123,7 +123,9 @@ def main() -> None:
             st.caption(
                 f"Last origin: {latest['origin']}, outcome: {latest['outcome']}. "
                 f"History: {summary['tp']} TP, {summary['fp']} FP, "
-                f"{summary['fn']} FN, {summary['tn']} TN."
+                f"{summary['fn']} FN, {summary['tn']} TN. "
+                "TP = alert fired and spike followed, FP = false alarm, "
+                "FN = missed spike, TN = no alert no spike."
             )
 
     with tab_backtest:
