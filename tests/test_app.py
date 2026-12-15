@@ -2,7 +2,8 @@
 
 The seam is the fan-chart builder: given a panel and forecasts frame,
 produce a matplotlib figure with the observed line, forecast points,
-and interval bands per horizon.
+and interval bands per horizon. The backtest tables are covered by a
+helper that filters the pooled metrics and coverage to one series.
 """
 import matplotlib.pyplot as plt
 import pandas as pd
