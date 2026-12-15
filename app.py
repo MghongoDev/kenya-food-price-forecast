@@ -24,8 +24,13 @@ def make_fan_chart(
     hist: pd.DataFrame,
     forecasts: pd.DataFrame,
     market_id: int,
+    series: str | None = None,
 ):
-    """Observed history, point forecast, and conformal interval for one market."""
+    """Observed history, point forecast, and conformal interval for one
+    market and commodity. Pass series to keep the other commodity out."""
+    if series is not None:
+        hist = hist[hist["series"] == series]
+        forecasts = forecasts[forecasts["series"] == series]
     h = hist[hist["market_id"] == market_id].sort_values("month")
     f = forecasts[forecasts["market_id"] == market_id]
 
@@ -64,6 +69,22 @@ def _commodity_markets(forecasts: pd.DataFrame, series: str) -> pd.DataFrame:
     )
 
 
+def _alert_summary(alerts: pd.DataFrame, market_id: int, series: str) -> dict:
+    """Latest alert and the confusion counts for one market and commodity."""
+    df = alerts[(alerts["market_id"] == market_id) & (alerts["series"] == series)]
+    if df.empty:
+        return {"latest": None, "tp": 0, "fp": 0, "fn": 0, "tn": 0,
+                "precision": float("nan")}
+    latest = df.sort_values("origin").iloc[-1]
+    tp = int((df["outcome"] == "TP").sum())
+    fp = int((df["outcome"] == "FP").sum())
+    fn = int((df["outcome"] == "FN").sum())
+    tn = int((df["outcome"] == "TN").sum())
+    precision = tp / (tp + fp) if tp + fp else float("nan")
+    return {"latest": latest, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+            "precision": precision}
+
+
 def main() -> None:
     st.set_page_config(page_title="Kenya Food Price Forecast", layout="wide")
     st.title("Kenya Food Price Forecast")
@@ -83,28 +104,26 @@ def main() -> None:
     tab_forecast, tab_backtest = st.tabs(["Forecast", "Backtest"])
 
     with tab_forecast:
-        st.pyplot(make_fan_chart(panel, forecasts, market_id))
+        st.pyplot(make_fan_chart(panel, forecasts, market_id, commodity))
 
         # alert status panel
         alerts = _load("dashboard_alert_history.csv")
-        alerts_m = alerts[alerts["market_id"] == market_id].copy()
-        latest = alerts_m.sort_values("origin").iloc[-1] if len(alerts_m) else None
+        summary = _alert_summary(alerts, market_id, commodity)
         st.subheader("Alert status")
-        if latest is None:
+        if summary["latest"] is None:
             st.info("No alert history for this market.")
         else:
-            tp = (alerts_m["outcome"] == "TP").sum()
-            fp = (alerts_m["outcome"] == "FP").sum()
-            precision = tp / (tp + fp) if tp + fp else float("nan")
-            c1, c2, c3, c4 = st.columns(4)
+            latest = summary["latest"]
+            c1, c2, c3, c4, c5 = st.columns(5)
             c1.metric("Current alert", "FIRED" if latest["alert_fired"] else "clear")
             c2.metric("Horizon", f"{latest['horizon']:.0f}")
             c3.metric("Rule", f"upper ≥ {ALERT_THRESHOLD:.0%} rise")
-            c4.metric("Historical precision", f"{precision:.0%}")
+            c4.metric("Historical precision", f"{summary['precision']:.0%}")
+            c5.metric("Events", f"{summary['tp'] + summary['fp'] + summary['fn'] + summary['tn']}")
             st.caption(
-                f"Last origin: {latest['origin']}, outcome: {latest['outcome']} "
-                f"(TP = alert fired and spike followed, FP = false alarm, "
-                f"FN = missed spike, TN = no alert no spike)"
+                f"Last origin: {latest['origin']}, outcome: {latest['outcome']}. "
+                f"History: {summary['tp']} TP, {summary['fp']} FP, "
+                f"{summary['fn']} FN, {summary['tn']} TN."
             )
 
     with tab_backtest:
@@ -127,16 +146,23 @@ def main() -> None:
             f"more than {MOMENTUM_THRESHOLD:.0%} last month."
         )
     with st.expander("Limitations"):
-        st.markdown(
+        limitations = [
             "- Conformal coverage assumes exchangeability, which time series violate; "
-            "coverage is measured, not assumed. It collapsed in the 2022 drought.\n"
+            "coverage is measured, not assumed. It collapsed in the 2022 drought.",
             "- The alert threshold was set from the base rate; costs are assumptions, "
-            "not measurements.\n"
+            "not measurements.",
             "- The model does not dominate naive momentum on both axes — it trades "
-            "precision for recall. The right operating point depends on the cost ratio.\n"
+            "precision for recall. The right operating point depends on the cost ratio.",
             "- Prices before 2020 are spliced from two series names; the splice is "
-            "documented in ADR 0006/0007."
-        )
+            "documented in ADR 0006/0007.",
+        ]
+        if commodity == "beans_wholesale":
+            limitations.append(
+                "- Beans covers four spliceable markets and a new era of 16 to 31 "
+                "months; the switch crosses a variety change and Mombasa drops out. "
+                "Treat beans results as short-era evidence."
+            )
+        st.markdown("\n".join(limitations))
 
 
 if __name__ == "__main__":

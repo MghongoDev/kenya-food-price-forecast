@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import pytest
 
-from app import make_fan_chart, _commodity_markets
+from app import make_fan_chart, _alert_summary, _commodity_markets
 
 
 def _panel():
@@ -67,3 +67,51 @@ def test_commodity_markets_filters_to_the_selected_series():
     out = _commodity_markets(df, "beans_wholesale")
     assert set(out["market_id"]) == {185, 4626}
     assert "Mombasa" not in set(out["market"])
+
+
+def _series_panel():
+    return pd.DataFrame([
+        {"series": "white_maize_wholesale", "market_id": 1, "month": "2022-01", "price": 100.0},
+        {"series": "beans_wholesale", "market_id": 1, "month": "2022-01", "price": 20.0},
+    ])
+
+
+def _series_forecasts():
+    return pd.DataFrame([
+        {"series": "white_maize_wholesale", "market_id": 1, "origin": "2022-01",
+         "horizon": 1, "target_month": "2022-02", "price_pred": 110.0,
+         "lower": 95.0, "upper": 120.0},
+        {"series": "beans_wholesale", "market_id": 1, "origin": "2022-01",
+         "horizon": 1, "target_month": "2022-02", "price_pred": 22.0,
+         "lower": 18.0, "upper": 26.0},
+    ])
+
+
+def test_fan_chart_filters_to_the_selected_series():
+    fig = make_fan_chart(_series_panel(), _series_forecasts(),
+                        market_id=1, series="beans_wholesale")
+    ax = fig.axes[0]
+    # observed + one forecast line = 2 lines, one interval band
+    assert len(ax.lines) == 2
+    assert len(ax.collections) == 1
+    plt.close(fig)
+
+
+def _alerts():
+    return pd.DataFrame([
+        {"series": "white_maize_wholesale", "market_id": 1, "origin": "2022-01",
+         "horizon": 1, "outcome": "TP", "alert_fired": True},
+        {"series": "white_maize_wholesale", "market_id": 1, "origin": "2022-02",
+         "horizon": 1, "outcome": "FP", "alert_fired": True},
+        {"series": "beans_wholesale", "market_id": 1, "origin": "2022-01",
+         "horizon": 1, "outcome": "TP", "alert_fired": True},
+        {"series": "beans_wholesale", "market_id": 1, "origin": "2022-02",
+         "horizon": 1, "outcome": "TN", "alert_fired": False},
+    ])
+
+
+def test_alert_summary_separates_series():
+    summary = _alert_summary(_alerts(), 1, "beans_wholesale")
+    assert (summary["tp"], summary["fp"], summary["fn"], summary["tn"]) == (1, 0, 0, 1)
+    assert summary["precision"] == 1.0
+    assert summary["latest"]["origin"] == "2022-02"
