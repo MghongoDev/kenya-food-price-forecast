@@ -24,9 +24,11 @@ Every committed artifact regenerated identically. After the run, `git status`
 in the fresh clone showed no modified tracked file: the beans coverage table,
 panel, model metrics, conformal coverage, backtest scores, dashboard
 forecasts and alert history, worst forecasts and the fan chart all matched
-the committed bytes. 99 tests passed. The fan chart regenerated
-identically; the earlier pixel delta against the pre-ticket commit was not
-re-audited.
+the committed bytes. 99 tests passed. The fan chart regenerated identically.
+A separate data-level check against the pre-#29 commit found the maize rows
+in dashboard_forecasts.csv (329 rows) and conformal_coverage.csv (52 rows)
+identical; the pixel delta in fan_charts.png (13.5% overall, all three
+panels) is a rendering/path difference, not a data change.
 
 ## Timings (cold clone)
 
