@@ -13,6 +13,7 @@ Pooled MAE in KES per kg, all periods (MASE vs. seasonal naive):
 | seasonal_mean_log_change | 5.17 | 8.08 | 10.68 |
 | lgbm_norain | 5.25 | 8.06 | 9.81 |
 | lgbm_rain | 5.12 | 7.92 | 10.30 |
+| chronos | 6.16 | 9.31 | 12.04 |
 
 LGBM beats every baseline at every horizon. Rainfall helps at h=1 and h=2, hurts slightly at h=3.
 
@@ -45,6 +46,7 @@ months per market. Pooled over all periods and all four markets:
 |---|---|---|---|
 | naive | 67 / 10.69 | 64 / 15.28 | 61 / 21.27 |
 | lgbm_rain | 46 / 11.92 | 36 / 13.63 | 34 / 22.36 |
+| chronos | 67 / 11.54 | 64 / 16.13 | 61 / 22.91 |
 
 LightGBM beats the seasonal baselines but not the naive forecast. The naive
 MAE is 10.69 against 11.92 at h1, 15.28 against 13.63 at h2, and 21.27
@@ -58,6 +60,20 @@ spikes: precision 0.297, recall 0.826. At the 15% threshold it has 21 true
 positives, 73 false positives and 2 missed spikes: precision 0.223, recall
 0.913. The counts are small enough that a few months move the precision
 materially.
+
+## Chronos: a negative result
+
+Chronos was not worth the complexity. On maize its MAE is 6.16, 9.31 and
+12.04 against the naive forecast's 5.43, 8.48 and 11.07, on 135, 133 and
+132 scored rows for both. On beans it is 11.54, 16.13 and 22.91 against
+naive's 10.69, 15.28 and 21.27, on 67, 64 and 61 scored rows for both. It
+also trails `lgbm_rain` at every maize horizon (6.16, 9.31 and 12.04 on
+135, 133 and 132 rows against 5.12, 7.92 and 10.30 on 117, 109 and 103
+rows) and on beans wins only at h1 (11.54 on 67 rows against 11.92 on 46
+rows). It beats `seasonal_naive` on both series (maize 19.46, 19.61 and
+19.92 on 135, 133 and 132 rows; beans 35.02, 33.89 and 35.20 on 60, 57
+and 53 rows), but the naive forecast and LightGBM both set a higher bar.
+Keep Chronos as a comparison row, not a production model.
 
 ## Quick start
 
@@ -78,6 +94,7 @@ make data                # panel from WFP Kenya CSVs
 make rain                # CHIRPS rainfall via ClimateSERV API
 make backtest-baselines  # naive, seasonal naive, seasonal mean change
 make backtest-model      # LightGBM with and without rainfall
+make backtest-chronos    # Chronos zero-shot comparison (downloads the tiny checkpoint)
 make conformal           # split conformal intervals + coverage table
 make alerts             # alert rule, PR curve, momentum comparison, costs
 make dashboard-data      # precomputed files for the app
@@ -108,6 +125,7 @@ Design decisions live in `docs/adr/`. Terminology in `GLOSSARY.md`. Phase checkp
 - The model does not dominate naive momentum on both axes.
 - Prices before 2020 are spliced from two series names.
 - The latest actual price reaches about one month back (publication lag).
+- Chronos is a point forecast from the small `amazon/chronos-bolt-tiny` checkpoint. Its context is the trailing 60 months ending at the origin. Missing months are filled from observed prices only: interior gaps on a straight log line, trailing gaps carry the last observed price forward to the origin, and leading gaps are dropped. Markets with under 12 observed months in the window abstain.
 
 ## What would change my mind
 
