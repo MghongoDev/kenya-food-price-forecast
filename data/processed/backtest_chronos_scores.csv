@@ -1,0 +1,593 @@
+series,market_id,market,origin,horizon,target_month,price_true,price_pred,forecaster
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-01,1,2022-02,73.88333333333334,57.87761306762695,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-01,1,2022-02,84.43755555555556,90.52726745605469,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-01,1,2022-02,72.21244444444444,70.77171325683594,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-01,1,2022-02,119.13755555555555,120.26420593261719,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-01,1,2022-02,38.05,33.75326156616211,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-01,1,2022-02,34.3,34.363224029541016,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-01,1,2022-02,35.0,36.44898223876953,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-01,1,2022-02,43.3,42.585662841796875,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-01,2,2022-03,68.16244444444445,56.994972229003906,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-01,2,2022-03,75.28755555555556,87.97685241699219,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-01,2,2022-03,70.75,70.74864196777344,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-01,2,2022-03,119.975,119.37063598632812,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-01,2,2022-03,35.55,33.09587860107422,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-01,2,2022-03,32.425,33.34466552734375,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-01,2,2022-03,35.0,36.857879638671875,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-01,2,2022-03,43.85,42.575897216796875,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-01,3,2022-04,100.33333333333333,57.18142318725586,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-01,3,2022-04,73.69255555555556,84.76651000976562,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-01,3,2022-04,81.25,70.76012420654297,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-01,3,2022-04,117.75,118.4743423461914,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-01,3,2022-04,43.47222222222222,32.61127853393555,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-01,3,2022-04,39.17411111111111,32.86196517944336,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-01,3,2022-04,44.175,37.55196762084961,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-01,3,2022-04,48.86666666666667,42.56324768066406,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-02,1,2022-03,68.16244444444445,75.29356384277344,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-02,1,2022-03,75.28755555555556,84.99430847167969,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-02,1,2022-03,70.75,74.33582305908203,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-02,1,2022-03,119.975,118.87144470214844,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-02,1,2022-03,35.55,38.631797790527344,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-02,1,2022-03,32.425,33.63630676269531,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-02,1,2022-03,35.0,37.42420196533203,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-02,1,2022-03,43.85,44.16141128540039,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-02,2,2022-04,100.33333333333333,75.1126480102539,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-02,2,2022-04,73.69255555555556,82.62715911865234,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-02,2,2022-04,81.25,74.00162506103516,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-02,2,2022-04,117.75,117.5577392578125,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-02,2,2022-04,43.47222222222222,37.50654220581055,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-02,2,2022-04,39.17411111111111,33.147003173828125,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-02,2,2022-04,44.175,37.85243606567383,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-02,2,2022-04,48.86666666666667,43.966976165771484,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-02,3,2022-05,46.5,36.528656005859375,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-02,3,2022-05,40.36666666666667,32.94789123535156,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-02,3,2022-05,47.34166666666667,37.94139862060547,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-02,3,2022-05,53.3,43.868988037109375,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-03,1,2022-04,100.33333333333333,67.06655883789062,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-03,1,2022-04,73.69255555555556,75.8619613647461,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-03,1,2022-04,81.25,73.4744644165039,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-03,1,2022-04,117.75,120.14830017089844,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-03,1,2022-04,43.47222222222222,37.090484619140625,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-03,1,2022-04,39.17411111111111,32.44874572753906,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-03,1,2022-04,44.175,37.66899108886719,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-03,1,2022-04,48.86666666666667,43.905677795410156,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-03,2,2022-05,46.5,35.92594909667969,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-03,2,2022-05,40.36666666666667,32.054325103759766,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-03,2,2022-05,47.34166666666667,37.678226470947266,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-03,2,2022-05,53.3,43.66552734375,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-03,3,2022-06,97.91666666666667,67.71672058105469,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-03,3,2022-06,92.22777777777777,70.6807632446289,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-03,3,2022-06,123.30555555555556,118.44719696044922,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-03,3,2022-06,66.53333333333333,34.49329376220703,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-03,3,2022-06,58.5,31.653488159179688,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-03,3,2022-06,64.45555555555555,43.308197021484375,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-03,3,2022-06,64.85555555555555,20.053741455078125,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-04,1,2022-05,46.5,41.92626953125,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-04,1,2022-05,40.36666666666667,36.59316635131836,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-04,1,2022-05,47.34166666666667,45.07555389404297,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-04,1,2022-05,53.3,48.82619094848633,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-04,2,2022-06,97.91666666666667,106.9049301147461,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-04,2,2022-06,92.22777777777777,70.22491455078125,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-04,2,2022-06,123.30555555555556,116.36408233642578,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-04,2,2022-06,66.53333333333333,39.82182693481445,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-04,2,2022-06,58.5,35.423519134521484,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-04,2,2022-06,64.45555555555555,48.42414093017578,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-04,2,2022-06,64.85555555555555,20.272682189941406,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-04,3,2022-07,107.22222222222223,108.58390045166016,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-04,3,2022-07,103.13333333333334,67.96347045898438,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-04,3,2022-07,110.0,81.24736785888672,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-04,3,2022-07,131.07777777777778,115.27359008789062,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-04,3,2022-07,90.31111111111112,37.60422134399414,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-04,3,2022-07,56.611111111111114,34.664119720458984,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-04,3,2022-07,66.32222222222222,41.36622619628906,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-04,3,2022-07,75.6,48.1197624206543,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-04,3,2022-07,61.1,20.563060760498047,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-05,1,2022-06,97.91666666666667,106.4996109008789,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-05,1,2022-06,92.22777777777777,71.2073974609375,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-05,1,2022-06,123.30555555555556,117.88021850585938,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-05,1,2022-06,66.53333333333333,43.20516586303711,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-05,1,2022-06,58.5,38.69598388671875,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-05,1,2022-06,64.45555555555555,53.70112991333008,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-05,1,2022-06,64.85555555555555,19.86821746826172,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-05,2,2022-07,107.22222222222223,107.40328979492188,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-05,2,2022-07,103.13333333333334,68.40630340576172,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-05,2,2022-07,110.0,80.82715606689453,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-05,2,2022-07,131.07777777777778,117.09507751464844,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-05,2,2022-07,90.31111111111112,40.03163146972656,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-05,2,2022-07,56.611111111111114,37.66085433959961,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-05,2,2022-07,66.32222222222222,43.33119201660156,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-05,2,2022-07,75.6,53.01446533203125,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-05,2,2022-07,61.1,20.206878662109375,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-05,3,2022-08,132.0,110.28645324707031,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-05,3,2022-08,93.3,66.73374938964844,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-05,3,2022-08,110.625,80.36566162109375,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-05,3,2022-08,128.88,116.8255844116211,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-05,3,2022-08,65.25,37.20828628540039,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-05,3,2022-08,60.275,36.74393081665039,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-05,3,2022-08,63.437555555555555,40.35898971557617,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-05,3,2022-08,68.48,52.54459762573242,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-06,1,2022-07,107.22222222222223,101.3434829711914,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-06,1,2022-07,103.13333333333334,87.40376281738281,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-06,1,2022-07,110.0,81.6199722290039,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-06,1,2022-07,131.07777777777778,123.89366912841797,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-06,1,2022-07,90.31111111111112,61.79259490966797,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-06,1,2022-07,56.611111111111114,51.057884216308594,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-06,1,2022-07,66.32222222222222,45.16807174682617,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-06,1,2022-07,75.6,65.72177124023438,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-06,1,2022-07,61.1,74.89891052246094,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-06,2,2022-08,132.0,102.40864562988281,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-06,2,2022-08,93.3,83.97148895263672,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-06,2,2022-08,110.625,80.76435852050781,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-06,2,2022-08,128.88,124.22848510742188,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-06,2,2022-08,65.25,52.85289001464844,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-06,2,2022-08,60.275,46.34288024902344,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-06,2,2022-08,63.437555555555555,41.78194046020508,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-06,2,2022-08,68.48,65.34317016601562,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-06,3,2022-09,132.5,104.58180236816406,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-06,3,2022-09,95.6,81.30375671386719,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-06,3,2022-09,117.94333333333333,80.33246612548828,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-06,3,2022-09,127.775,125.37680053710938,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-06,3,2022-09,59.7,45.528629302978516,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-06,3,2022-09,63.20666666666667,42.376625061035156,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-06,3,2022-09,63.3,38.74627685546875,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-06,3,2022-09,65.575,65.27293395996094,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-07,1,2022-08,132.0,113.52783203125,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-07,1,2022-08,93.3,98.06858825683594,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-07,1,2022-08,110.625,115.38449096679688,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-07,1,2022-08,128.88,132.7086639404297,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-07,1,2022-08,65.25,98.97603607177734,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-07,1,2022-08,60.275,54.079200744628906,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-07,1,2022-08,63.437555555555555,72.96398162841797,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-07,1,2022-08,68.48,93.29373168945312,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-07,2,2022-09,132.5,115.2548599243164,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-07,2,2022-09,95.6,94.3140640258789,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-07,2,2022-09,117.94333333333333,115.50714111328125,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-07,2,2022-09,127.775,134.12313842773438,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-07,2,2022-09,59.7,83.9222640991211,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-07,2,2022-09,63.20666666666667,50.07931137084961,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-07,2,2022-09,63.3,66.96501159667969,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-07,2,2022-09,65.575,99.67002868652344,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-07,3,2022-10,132.5,118.28282165527344,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-07,3,2022-10,122.2,116.4808349609375,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-07,3,2022-10,128.85,136.13250732421875,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-07,3,2022-10,59.833333333333336,71.76853942871094,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-07,3,2022-10,64.2208888888889,46.76234436035156,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-07,3,2022-10,60.14666666666666,61.901611328125,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-07,3,2022-10,68.9,106.10008239746094,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-08,1,2022-09,132.5,135.71873474121094,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-08,1,2022-09,95.6,91.04219055175781,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-08,1,2022-09,117.94333333333333,112.7482681274414,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-08,1,2022-09,127.775,130.01031494140625,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-08,1,2022-09,59.7,59.066566467285156,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-08,1,2022-09,63.20666666666667,59.095855712890625,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-08,1,2022-09,63.3,64.78408813476562,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-08,1,2022-09,65.575,69.06565856933594,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-08,2,2022-10,132.5,137.64794921875,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-08,2,2022-10,122.2,113.7334213256836,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-08,2,2022-10,128.85,130.9232940673828,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-08,2,2022-10,59.833333333333336,52.01369094848633,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-08,2,2022-10,64.2208888888889,55.538307189941406,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-08,2,2022-10,60.14666666666666,60.14775848388672,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-08,2,2022-10,68.9,68.85939025878906,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-08,3,2022-11,57.333333333333336,46.68928909301758,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-08,3,2022-11,62.22222222222222,52.727943420410156,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-08,3,2022-11,57.86666666666667,56.45353698730469,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-08,3,2022-11,80.0,69.11247253417969,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-09,1,2022-10,132.5,135.13299560546875,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-09,1,2022-10,122.2,122.13021850585938,chronos
+beans_wholesale,5671.0,Kibuye (Kisumu),2022-09,1,2022-10,128.85,128.07852172851562,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-09,1,2022-10,59.833333333333336,56.217864990234375,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-09,1,2022-10,64.2208888888889,63.7374267578125,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-09,1,2022-10,60.14666666666666,62.54859924316406,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-09,1,2022-10,68.9,63.99613952636719,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-09,2,2022-11,57.333333333333336,51.22332763671875,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-09,2,2022-11,62.22222222222222,61.64747619628906,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-09,2,2022-11,57.86666666666667,59.420352935791016,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-09,2,2022-11,80.0,63.22239685058594,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-09,3,2022-12,61.46666666666667,47.45437240600586,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-09,3,2022-12,64.2,59.845298767089844,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-09,3,2022-12,59.266666666666666,56.975982666015625,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-09,3,2022-12,58.9,62.846256256103516,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-10,1,2022-11,57.333333333333336,59.46797180175781,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-10,1,2022-11,62.22222222222222,66.29911041259766,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-10,1,2022-11,57.86666666666667,57.361175537109375,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-10,1,2022-11,80.0,69.7885513305664,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-10,2,2022-12,61.46666666666667,55.553375244140625,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-10,2,2022-12,64.2,65.29289245605469,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-10,2,2022-12,59.266666666666666,55.05613708496094,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-10,2,2022-12,58.9,69.34848022460938,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-10,3,2023-01,63.766666666666666,53.15625762939453,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-10,3,2023-01,57.44444444444444,64.66999816894531,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-10,3,2023-01,52.86666666666667,53.23614501953125,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-10,3,2023-01,59.455555555555556,69.65644073486328,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-10,3,2023-01,52.0,61.77368927001953,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-11,1,2022-12,61.46666666666667,56.42494583129883,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-11,1,2022-12,64.2,62.44377136230469,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-11,1,2022-12,59.266666666666666,55.35293960571289,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-11,1,2022-12,58.9,81.63523864746094,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-11,2,2023-01,63.766666666666666,54.66686248779297,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-11,2,2023-01,57.44444444444444,61.0581169128418,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-11,2,2023-01,52.86666666666667,53.73069763183594,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-11,2,2023-01,59.455555555555556,81.34161376953125,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-11,2,2023-01,52.0,60.77283477783203,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-11,3,2023-02,166.25,133.17552185058594,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-11,3,2023-02,136.7,91.56393432617188,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-11,3,2023-02,125.58333333333333,123.30130004882812,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-11,3,2023-02,66.11111111111111,53.91563034057617,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-11,3,2023-02,58.07088888888889,59.830604553222656,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-11,3,2023-02,60.86088888888889,53.00850296020508,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-11,3,2023-02,60.0,81.53411102294922,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-11,3,2023-02,57.0,60.27967834472656,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-12,1,2023-01,63.766666666666666,61.90839385986328,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-12,1,2023-01,57.44444444444444,64.01225280761719,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-12,1,2023-01,52.86666666666667,57.5306282043457,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-12,1,2023-01,59.455555555555556,56.484004974365234,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-12,1,2023-01,52.0,61.6787223815918,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-12,2,2023-02,166.25,131.04051208496094,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-12,2,2023-02,136.7,92.24212646484375,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-12,2,2023-02,125.58333333333333,121.3427963256836,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-12,2,2023-02,66.11111111111111,60.59671401977539,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-12,2,2023-02,58.07088888888889,62.91559600830078,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-12,2,2023-02,60.86088888888889,56.379207611083984,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-12,2,2023-02,60.0,55.72826385498047,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-12,2,2023-02,57.0,60.90233612060547,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2022-12,3,2023-03,175.83333333333334,131.2827606201172,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2022-12,3,2023-03,157.8,91.47991180419922,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2022-12,3,2023-03,146.94444444444446,121.19304656982422,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2022-12,3,2023-03,71.87777777777778,59.9296875,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2022-12,3,2023-03,66.52222222222223,62.389862060546875,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2022-12,3,2023-03,64.1,56.469913482666016,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2022-12,3,2023-03,58.9,55.575809478759766,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2022-12,3,2023-03,63.0,60.0972900390625,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-01,1,2023-02,166.25,129.97378540039062,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-01,1,2023-02,136.7,95.4880599975586,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-01,1,2023-02,125.58333333333333,119.6138916015625,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-01,1,2023-02,66.11111111111111,64.75201416015625,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-01,1,2023-02,58.07088888888889,55.57550811767578,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-01,1,2023-02,60.86088888888889,48.52901077270508,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-01,1,2023-02,60.0,57.92657470703125,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-01,1,2023-02,57.0,52.248687744140625,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-01,2,2023-03,175.83333333333334,128.32904052734375,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-01,2,2023-03,157.8,95.1109848022461,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-01,2,2023-03,146.94444444444446,118.62653350830078,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-01,2,2023-03,71.87777777777778,64.44805145263672,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-01,2,2023-03,66.52222222222223,54.745269775390625,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-01,2,2023-03,64.1,48.74224090576172,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-01,2,2023-03,58.9,57.21464920043945,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-01,2,2023-03,63.0,51.15634536743164,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-01,3,2023-04,172.5,129.03001403808594,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-01,3,2023-04,154.7,95.74354553222656,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-01,3,2023-04,77.83333333333333,64.39312744140625,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-01,3,2023-04,67.60333333333334,54.63328552246094,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-01,3,2023-04,60.0,56.993690490722656,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-01,3,2023-04,65.5,50.451026916503906,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-02,1,2023-03,175.83333333333334,168.7257080078125,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-02,1,2023-03,157.8,143.59326171875,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-02,1,2023-03,146.94444444444446,123.97098541259766,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-02,1,2023-03,71.87777777777778,68.3546371459961,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-02,1,2023-03,66.52222222222223,56.26546096801758,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-02,1,2023-03,64.1,60.81232833862305,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-02,1,2023-03,58.9,61.174560546875,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-02,1,2023-03,63.0,61.347171783447266,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-02,2,2023-04,172.5,168.99075317382812,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-02,2,2023-04,154.7,142.88304138183594,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-02,2,2023-04,77.83333333333333,68.54945373535156,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-02,2,2023-04,67.60333333333334,55.888916015625,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-02,2,2023-04,60.0,60.525115966796875,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-02,2,2023-04,65.5,60.34982681274414,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-02,3,2023-05,183.33333333333334,170.55828857421875,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-02,3,2023-05,158.53333333333333,141.85409545898438,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-02,3,2023-05,152.099,122.96398162841797,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-02,3,2023-05,84.5,68.71973419189453,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-02,3,2023-05,70.31166666666667,56.01686096191406,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-02,3,2023-05,69.333,62.154991149902344,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-02,3,2023-05,70.73333333333333,60.447731018066406,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-02,3,2023-05,63.0,59.96375274658203,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-03,1,2023-04,172.5,185.52659606933594,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-03,1,2023-04,154.7,171.37901306152344,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-03,1,2023-04,77.83333333333333,72.66587829589844,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-03,1,2023-04,67.60333333333334,67.08209228515625,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-03,1,2023-04,60.0,58.97749328613281,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-03,1,2023-04,65.5,67.74542999267578,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-03,2,2023-05,183.33333333333334,184.72958374023438,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-03,2,2023-05,158.53333333333333,169.14923095703125,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-03,2,2023-05,152.099,152.28375244140625,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-03,2,2023-05,84.5,73.11714935302734,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-03,2,2023-05,70.31166666666667,66.22264099121094,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-03,2,2023-05,69.333,63.896034240722656,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-03,2,2023-05,70.73333333333333,59.033477783203125,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-03,2,2023-05,63.0,67.94841003417969,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-03,3,2023-06,183.95555555555555,185.63778686523438,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-03,3,2023-06,167.85555555555555,165.9904022216797,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-03,3,2023-06,156.43333333333334,154.09715270996094,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-03,3,2023-06,90.42222222222222,73.41388702392578,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-03,3,2023-06,66.62222222222222,65.7866439819336,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-03,3,2023-06,72.12222222222222,64.07606506347656,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-03,3,2023-06,83.68888888888888,59.173377990722656,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-03,3,2023-06,64.0,68.53214263916016,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-04,1,2023-05,183.33333333333334,179.12042236328125,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-04,1,2023-05,158.53333333333333,160.87075805664062,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-04,1,2023-05,152.099,154.4845733642578,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-04,1,2023-05,84.5,77.2296371459961,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-04,1,2023-05,70.31166666666667,67.29820251464844,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-04,1,2023-05,69.333,62.16954040527344,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-04,1,2023-05,70.73333333333333,60.592864990234375,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-04,1,2023-05,63.0,67.18455505371094,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-04,2,2023-06,183.95555555555555,176.622802734375,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-04,2,2023-06,167.85555555555555,157.24505615234375,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-04,2,2023-06,156.43333333333334,155.32167053222656,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-04,2,2023-06,90.42222222222222,77.42462158203125,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-04,2,2023-06,66.62222222222222,67.28645324707031,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-04,2,2023-06,72.12222222222222,62.30732727050781,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-04,2,2023-06,83.68888888888888,60.42150115966797,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-04,2,2023-06,64.0,66.88612365722656,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-04,3,2023-07,90.0,77.4565200805664,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-04,3,2023-07,66.58888888888889,67.63874816894531,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-04,3,2023-07,66.94444444444444,62.53030014038086,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-04,3,2023-07,87.03333333333333,60.223854064941406,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-04,3,2023-07,58.25555555555555,66.75881958007812,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2023-05,1,2023-06,183.95555555555555,189.23748779296875,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-05,1,2023-06,167.85555555555555,160.7882080078125,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-05,1,2023-06,156.43333333333334,158.95733642578125,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-05,1,2023-06,90.42222222222222,85.37828063964844,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-05,1,2023-06,66.62222222222222,70.35646057128906,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-05,1,2023-06,72.12222222222222,68.14506530761719,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-05,1,2023-06,83.68888888888888,69.39545440673828,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-05,1,2023-06,64.0,61.73167037963867,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-05,2,2023-07,90.0,84.53227233886719,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-05,2,2023-07,66.58888888888889,70.96995544433594,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-05,2,2023-07,66.94444444444444,68.04931640625,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-05,2,2023-07,87.03333333333333,68.3231430053711,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-05,2,2023-07,58.25555555555555,61.124534606933594,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-05,3,2023-08,150.0,161.17315673828125,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-05,3,2023-08,51.1,67.76332092285156,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-06,1,2023-07,90.0,93.48579406738281,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-06,1,2023-07,66.58888888888889,66.90647888183594,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-06,1,2023-07,66.94444444444444,73.07771301269531,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2023-06,1,2023-07,87.03333333333333,82.0477523803711,chronos
+white_maize_wholesale,5672.0,Kongowea (Mombasa),2023-06,1,2023-07,58.25555555555555,63.463226318359375,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-06,2,2023-08,150.0,162.6503143310547,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-06,2,2023-08,51.1,72.84458923339844,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-06,3,2023-09,150.0,163.83941650390625,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-06,3,2023-09,57.77777777777778,66.2458724975586,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-06,3,2023-09,50.0,72.10400390625,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-07,1,2023-08,150.0,159.8079833984375,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-07,1,2023-08,51.1,64.45962524414062,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-07,2,2023-09,150.0,159.78253173828125,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-07,2,2023-09,57.77777777777778,64.82180786132812,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-07,2,2023-09,50.0,63.5487174987793,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-07,3,2023-10,161.11111111111111,174.22250366210938,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-07,3,2023-10,150.0,160.72193908691406,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-07,3,2023-10,53.333333333333336,64.78315734863281,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-07,3,2023-10,51.1,62.671573638916016,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-08,1,2023-09,150.0,150.25030517578125,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-08,1,2023-09,57.77777777777778,65.70896911621094,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-08,1,2023-09,50.0,45.50254440307617,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-08,2,2023-10,161.11111111111111,170.08033752441406,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-08,2,2023-10,150.0,149.46463012695312,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-08,2,2023-10,53.333333333333336,65.51383972167969,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-08,2,2023-10,51.1,43.9231071472168,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2023-09,1,2023-10,161.11111111111111,165.0149383544922,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-09,1,2023-10,150.0,150.86892700195312,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-09,1,2023-10,53.333333333333336,56.51719665527344,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-09,1,2023-10,51.1,46.8451042175293,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-09,3,2023-12,140.0,148.42498779296875,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-09,3,2023-12,43.666666666666664,45.767051696777344,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-10,2,2023-12,140.0,148.7629852294922,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-10,2,2023-12,43.666666666666664,49.75874328613281,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-10,3,2024-01,140.0,149.18551635742188,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-10,3,2024-01,46.7,50.62870788574219,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-10,3,2024-01,45.55711111111111,50.17982864379883,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-11,1,2023-12,140.0,150.15408325195312,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-11,1,2023-12,43.666666666666664,50.25151824951172,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-11,2,2024-01,140.0,149.627197265625,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-11,2,2024-01,46.7,51.683834075927734,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-11,2,2024-01,45.55711111111111,50.35747528076172,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-11,3,2024-02,117.78,150.92449951171875,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-11,3,2024-02,45.0,88.9233169555664,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-11,3,2024-02,42.0,51.26978302001953,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-12,1,2024-01,140.0,138.09896850585938,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2023-12,1,2024-01,46.7,52.93330001831055,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-12,1,2024-01,45.55711111111111,40.91454315185547,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-12,2,2024-02,117.78,137.64022827148438,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-12,2,2024-02,45.0,90.1917724609375,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-12,2,2024-02,42.0,41.45475387573242,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2023-12,3,2024-03,149.41,138.50970458984375,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2023-12,3,2024-03,46.25,91.34645080566406,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2023-12,3,2024-03,39.855555555555554,42.86540222167969,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2024-01,1,2024-02,117.78,139.896240234375,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-01,1,2024-02,45.0,89.33395385742188,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-01,1,2024-02,42.0,44.57829666137695,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2024-01,2,2024-03,149.41,140.28636169433594,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-01,2,2024-03,46.25,90.25794219970703,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-01,2,2024-03,39.855555555555554,45.7114372253418,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-01,3,2024-04,45.0,91.2199935913086,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-01,3,2024-04,52.0,43.39965057373047,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-01,3,2024-04,36.4,47.65489959716797,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2024-02,1,2024-03,149.41,111.69197082519531,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-02,1,2024-03,46.25,42.00901794433594,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-02,1,2024-03,39.855555555555554,41.88867950439453,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-02,2,2024-04,45.0,42.481895446777344,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-02,2,2024-04,52.0,44.72312545776367,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-02,2,2024-04,36.4,43.56321334838867,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2024-02,3,2024-05,148.33333333333334,112.76190185546875,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-02,3,2024-05,44.0,43.99967956542969,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-02,3,2024-05,40.644444444444446,44.80165481567383,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-02,3,2024-05,37.87777777777778,45.32856750488281,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-03,1,2024-04,45.0,45.11761474609375,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-03,1,2024-04,52.0,46.92856216430664,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-03,1,2024-04,36.4,40.19881057739258,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2024-03,2,2024-05,148.33333333333334,157.32177734375,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-03,2,2024-05,44.0,46.95484161376953,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-03,2,2024-05,40.644444444444446,46.87835693359375,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-03,2,2024-05,37.87777777777778,41.39363098144531,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2024-03,3,2024-06,148.33333333333334,160.42657470703125,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-03,3,2024-06,44.0,49.39442825317383,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-03,3,2024-06,37.87777777777778,42.34471130371094,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2024-04,1,2024-05,148.33333333333334,156.59494018554688,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-04,1,2024-05,44.0,45.02048110961914,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-04,1,2024-05,40.644444444444446,55.038818359375,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-04,1,2024-05,37.87777777777778,35.10364532470703,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2024-04,2,2024-06,148.33333333333334,158.51463317871094,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-04,2,2024-06,44.0,46.73918151855469,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-04,2,2024-06,37.87777777777778,35.524078369140625,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-04,3,2024-07,92.58888888888889,160.0693817138672,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-04,3,2024-07,42.5,47.41596603393555,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-04,3,2024-07,38.888888888888886,57.3311767578125,chronos
+beans_wholesale,5669.0,Wakulima (Nakuru),2024-05,1,2024-06,148.33333333333334,151.60186767578125,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-05,1,2024-06,44.0,44.04934310913086,chronos
+white_maize_wholesale,5669.0,Wakulima (Nakuru),2024-05,1,2024-06,37.87777777777778,36.99443054199219,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-05,2,2024-07,92.58888888888889,161.516845703125,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-05,2,2024-07,42.5,44.573974609375,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-05,2,2024-07,38.888888888888886,41.7656135559082,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-05,3,2024-08,42.077777777777776,43.147281646728516,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-06,1,2024-07,92.58888888888889,163.07603454589844,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-06,1,2024-07,42.5,42.609561920166016,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-06,1,2024-07,38.888888888888886,40.6309700012207,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-06,2,2024-08,42.077777777777776,41.427398681640625,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2024-06,3,2024-09,150.0,183.24432373046875,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-06,3,2024-09,40.62222222222222,40.07857131958008,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-07,1,2024-08,42.077777777777776,39.33749771118164,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2024-07,2,2024-09,150.0,189.33729553222656,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-07,2,2024-09,40.62222222222222,37.79428482055664,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2024-08,1,2024-09,150.0,189.1359100341797,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-08,1,2024-09,40.62222222222222,38.589900970458984,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-09,3,2024-12,121.66999999999999,87.17098236083984,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-09,3,2024-12,43.89,37.918373107910156,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2024-09,3,2024-12,43.33,83.79015350341797,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-10,2,2024-12,121.66999999999999,90.38591003417969,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-10,2,2024-12,43.89,37.2702751159668,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2024-10,2,2024-12,43.33,86.63493347167969,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-10,3,2025-01,117.78,91.4565200805664,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-10,3,2025-01,44.0,36.463253021240234,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2024-10,3,2025-01,49.07,86.07060241699219,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-11,1,2024-12,121.66999999999999,91.70207214355469,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-11,1,2024-12,43.89,37.2960090637207,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2024-11,1,2024-12,43.33,86.72355651855469,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-11,2,2025-01,117.78,92.3628158569336,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-11,2,2025-01,44.0,36.818023681640625,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2024-11,2,2025-01,49.07,86.54934692382812,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2024-11,3,2025-02,140.0,153.05697631835938,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-11,3,2025-02,124.44,94.85900115966797,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-11,3,2025-02,43.214333333333336,41.86772537231445,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-11,3,2025-02,47.336,36.26763916015625,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2024-11,3,2025-02,48.89,86.36624145507812,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-12,1,2025-01,117.78,132.2223663330078,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-12,1,2025-01,44.0,42.81241989135742,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2024-12,1,2025-01,49.07,41.230751037597656,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2024-12,2,2025-02,140.0,149.3148193359375,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2024-12,2,2025-02,124.44,135.837646484375,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2024-12,2,2025-02,43.214333333333336,42.6546745300293,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-12,2,2025-02,47.336,42.20169448852539,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2024-12,2,2025-02,48.89,39.895042419433594,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2024-12,3,2025-03,49.629999999999995,42.218223571777344,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2024-12,3,2025-03,48.89,38.58476638793945,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2025-01,1,2025-02,140.0,152.61221313476562,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-01,1,2025-02,124.44,123.52849578857422,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2025-01,1,2025-02,43.214333333333336,41.52168273925781,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-01,1,2025-02,47.336,43.76044464111328,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-01,1,2025-02,48.89,52.94696807861328,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-01,2,2025-03,49.629999999999995,44.04072570800781,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-01,2,2025-03,48.89,52.10191345214844,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2025-01,3,2025-04,47.5,44.32729721069336,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-01,3,2025-04,50.0,51.83871841430664,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-02,1,2025-03,49.629999999999995,49.374977111816406,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-02,1,2025-03,48.89,53.28264236450195,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2025-02,2,2025-04,47.5,46.142250061035156,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-02,2,2025-04,50.0,52.7177848815918,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2025-02,3,2025-05,171.0,123.76622772216797,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-02,3,2025-05,125.28,139.58334350585938,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2025-02,3,2025-05,55.0,46.94862747192383,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-02,3,2025-05,52.959999999999994,50.248146057128906,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-02,3,2025-05,61.11,53.101890563964844,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2025-03,1,2025-04,47.5,42.300254821777344,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-03,1,2025-04,50.0,49.529571533203125,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2025-03,2,2025-05,171.0,129.06585693359375,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-03,2,2025-05,125.28,131.50125122070312,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2025-03,2,2025-05,55.0,42.652137756347656,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-03,2,2025-05,52.959999999999994,52.57726287841797,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-03,2,2025-05,61.11,49.525611877441406,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2025-03,3,2025-06,173.75,125.3546142578125,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2025-03,3,2025-06,62.5,43.04988098144531,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-03,3,2025-06,62.22,49.625328063964844,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2025-04,1,2025-05,171.0,134.91217041015625,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-04,1,2025-05,125.28,123.5899429321289,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2025-04,1,2025-05,55.0,49.15342330932617,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-04,1,2025-05,52.959999999999994,51.37778854370117,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-04,1,2025-05,61.11,51.401248931884766,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2025-04,2,2025-06,173.75,130.9358673095703,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2025-04,2,2025-06,62.5,50.0986442565918,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-04,2,2025-06,62.22,51.659584045410156,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-04,3,2025-07,103.88000000000001,121.70770263671875,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-04,3,2025-07,52.775,51.68527603149414,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-04,3,2025-07,58.89,51.62460708618164,chronos
+beans_wholesale,185.0,Eldoret town (Uasin Gishu),2025-05,1,2025-06,173.75,173.67138671875,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2025-05,1,2025-06,62.5,58.48887634277344,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-05,1,2025-06,62.22,66.61358642578125,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-05,2,2025-07,103.88000000000001,118.33425903320312,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-05,2,2025-07,52.775,53.958656311035156,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-05,2,2025-07,58.89,67.57380676269531,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-05,3,2025-08,48.89,53.802547454833984,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-05,3,2025-08,57.78,67.76529693603516,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-06,1,2025-07,103.88000000000001,117.49715423583984,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-06,1,2025-07,52.775,53.9952278137207,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-06,1,2025-07,58.89,63.657630920410156,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-06,2,2025-08,48.89,53.54936599731445,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-06,2,2025-08,57.78,63.36717224121094,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-06,3,2025-09,48.89,63.16010284423828,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-07,1,2025-08,48.89,52.31071090698242,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-07,1,2025-08,57.78,56.14462661743164,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-07,2,2025-09,48.89,55.33744430541992,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-07,3,2025-10,114.44444444444444,92.65524291992188,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-08,1,2025-09,48.89,55.72724533081055,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-08,2,2025-10,114.44444444444444,101.24684143066406,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-08,3,2025-11,44.44444444444444,53.705894470214844,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-09,1,2025-10,114.44444444444444,99.26028442382812,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-09,2,2025-11,44.44444444444444,43.96582794189453,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-09,3,2025-12,50.36666666666667,43.42993927001953,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-10,1,2025-11,44.44444444444444,47.773902893066406,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-10,2,2025-12,50.36666666666667,46.97323989868164,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-10,3,2026-01,108.88888888888889,105.3035659790039,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-10,3,2026-01,48.34,49.178749084472656,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-10,3,2026-01,48.89,46.43932342529297,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-11,1,2025-12,50.36666666666667,43.766021728515625,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-11,2,2026-01,108.88888888888889,106.97168731689453,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-11,2,2026-01,48.34,48.78935623168945,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-11,2,2026-01,48.89,43.39988708496094,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-11,3,2026-02,128.88888888888889,104.97191619873047,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-11,3,2026-02,51.11,49.011192321777344,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-11,3,2026-02,57.78,43.130245208740234,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-12,1,2026-01,108.88888888888889,110.7738265991211,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-12,1,2026-01,48.34,49.541690826416016,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-12,1,2026-01,48.89,52.799861907958984,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2025-12,2,2026-02,128.88888888888889,108.63582611083984,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-12,2,2026-02,51.11,49.48909378051758,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-12,2,2026-02,57.78,52.63031005859375,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2025-12,3,2026-03,50.0,49.96187210083008,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2025-12,3,2026-03,57.78,52.14488220214844,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2026-01,1,2026-02,128.88888888888889,105.71385955810547,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2026-01,1,2026-02,51.11,49.31060791015625,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-01,1,2026-02,57.78,49.473777770996094,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2026-01,2,2026-03,50.0,49.40766525268555,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-01,2,2026-03,57.78,49.08274841308594,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-01,3,2026-04,58.334999999999994,49.0018424987793,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2026-02,1,2026-03,50.0,52.7086067199707,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-02,1,2026-03,57.78,58.99782180786133,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-02,2,2026-04,58.334999999999994,58.629295349121094,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-02,3,2026-05,60.888,58.93616485595703,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-03,1,2026-04,58.334999999999994,58.24076461791992,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-03,2,2026-05,60.888,58.123626708984375,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-03,3,2026-06,62.22,58.282615661621094,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-04,1,2026-05,60.888,57.1186637878418,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-04,2,2026-06,62.22,56.69214630126953,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2026-04,3,2026-07,93.33000000000001,136.78732299804688,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2026-04,3,2026-07,47.78,51.03952407836914,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-04,3,2026-07,58.33255555555556,56.20905685424805,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-05,1,2026-06,62.22,61.096343994140625,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2026-05,2,2026-07,93.33000000000001,133.00039672851562,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2026-05,2,2026-07,47.78,51.00355911254883,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-05,2,2026-07,58.33255555555556,60.703086853027344,chronos
+beans_wholesale,4626.0,Kangemi (Nairobi),2026-05,3,2026-08,106.66333333333334,134.31640625,chronos
+white_maize_wholesale,185.0,Eldoret town (Uasin Gishu),2026-05,3,2026-08,70.0,60.4443473815918,chronos
+white_maize_wholesale,4626.0,Kangemi (Nairobi),2026-05,3,2026-08,42.553333333333335,51.61219787597656,chronos
+white_maize_wholesale,5671.0,Kibuye (Kisumu),2026-05,3,2026-08,51.11166666666667,60.35820770263672,chronos

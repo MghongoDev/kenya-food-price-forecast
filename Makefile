@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup data rain backtest-baselines backtest-model test all
+.PHONY: setup data rain backtest-baselines backtest-model backtest-chronos test all
 
 # Bootstrap the environment. Needed once on a clean clone: uv download the
 # pinned CPython from .python-version and installs exact pins.
@@ -20,6 +20,9 @@ backtest-baselines:
 backtest-model:
 	$(PY) -m src.model
 
+backtest-chronos:
+	$(PY) -m src.chronos_backtest
+
 conformal:
 	$(PY) -m src.conformal
 
@@ -35,4 +38,4 @@ app:
 test:
 	$(PY) -m pytest -q
 
-all: data rain backtest-baselines backtest-model conformal alerts dashboard-data test
+all: data rain backtest-baselines backtest-model backtest-chronos conformal alerts dashboard-data test
