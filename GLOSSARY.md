@@ -53,6 +53,15 @@ A replay of the forecasting problem on past data. The rolling-origin form steps 
 **Baseline**
 A simple rule that any model must beat to earn its complexity: naive, seasonal naive, and seasonal mean change.
 
+**Zero-shot forecast**
+A forecast from a pretrained time-series model that was not trained on the panel. Chronos runs this way in the optional Phase 6 comparison (ADR 0012).
+
+**Context window**
+The trailing months of observed history passed to Chronos at an origin. Here the last 60 months ending at the origin (ADR 0012).
+
+**Gap fill**
+Filling unobserved months in a Chronos context so the series is regular monthly. Interior gaps take a straight line on the log price; trailing months carry the last observed price forward to the origin. Each prediction row carries a gap flag (ADR 0012).
+
 ## Alerts and intervals
 
 **Spike**
